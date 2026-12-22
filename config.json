@@ -1,0 +1,152 @@
+{
+  "success": true,
+  "data": {
+    "settings": {
+      "year": null,
+      "letter": {
+        "text": "Vậy là mình đã cùng nhau đi qua thêm một mùa Giáng Sinh nữa. Anh vẫn nhớ như in buổi tối ở quán cà phê nhỏ phố cổ năm ấy — em bật cười khi kem từ cốc ca cao dính lên mũi, và anh biết mình đã thương em từ khoảnh khắc đó.\n\nMột năm qua có những ngày thật vui, cũng có những ngày mệt nhoài vì công việc, vì những lo toan chẳng tên. Nhưng chỉ cần nghĩ đến em, anh lại thấy mọi thứ nhẹ nhàng hơn. Cảm ơn em đã luôn kiên nhẫn, luôn lắng nghe và luôn là nơi anh muốn trở về.\n\nĐêm nay phố lên đèn, chuông nhà thờ ngân vang. Anh không cần điều ước nào lớn lao — chỉ mong được nắm tay em thật lâu, đi qua thật nhiều mùa đông nữa, để Noel nào của anh cũng có em.\n\nGiáng Sinh an lành nhé, người anh thương nhất. Yêu em!",
+        "image": "./assets/uploads/01a21aad-d439-7083-9627-c0bcb5e1c9bd/QJqU2nbXc7MPTbABxzHl94ENEzB3/letter/01a23791-a928-72d3-8065-e6773f371f9a.jpeg",
+        "caption": "Noel đầu tiên của chúng mình",
+        "signature": "Khoa"
+      },
+      "appIcon": "./assets/icons/xmas-180.png",
+      "bgMusic": "./assets/audio/projects/valentine-pro/musics/bgmucsic.mp3",
+      "appTitle": "Giáng Sinh của Linh",
+      "bgVolume": 0.55,
+      "flyTexts": [],
+      "luckyBag": {
+        "mode": "count",
+        "count": 6,
+        "notes": [
+          {
+            "v": 10000,
+            "qty": 6
+          },
+          {
+            "v": 20000,
+            "qty": 5
+          },
+          {
+            "v": 50000,
+            "qty": 4
+          },
+          {
+            "v": 100000,
+            "qty": 3
+          },
+          {
+            "v": 200000,
+            "qty": 2
+          },
+          {
+            "v": 500000,
+            "qty": 1
+          }
+        ],
+        "picks": 1,
+        "title": "Bốc lì xì may mắn",
+        "budget": 0,
+        "perDevice": "unlimited",
+        "showTotal": true,
+        "showAmounts": true,
+        "shuffleSpeed": "normal"
+      },
+      "occasion": "tet",
+      "passcode": "2412",
+      "treeText": "Merry Christmas",
+      "expiresAt": null,
+      "enableTree": true,
+      "endMessage": "Cảm ơn em đã là món quà đẹp nhất của anh. Chúc em một mùa Giáng Sinh bình an, ấm áp và luôn rạng rỡ như ánh đèn đêm nay. Yêu em!",
+      "morphTexts": [
+        "Giáng Sinh an lành",
+        "Ấm áp bên nhau",
+        "Bình an và hạnh phúc",
+        "Yêu em nhiều lắm",
+        "Mãi bên nhau nhé"
+      ],
+      "musicLabel": "",
+      "photoTitle": "Mùa Noel của chúng mình",
+      "senderName": "Khoa",
+      "enableFrost": true,
+      "finaleScene": "hoian",
+      "finaleTexts": [
+        "Merry Christmas",
+        "Linh",
+        "Yêu Em"
+      ],
+      "musicSource": "preset",
+      "productType": "christmas",
+      "enableLetter": true,
+      "enableSleigh": true,
+      "enableSphere": true,
+      "enableZodiac": true,
+      "sphereImages": [
+        "./assets/uploads/01a21aad-d439-7083-9627-c0bcb5e1c9bd/QJqU2nbXc7MPTbABxzHl94ENEzB3/sphere-0/01a23791-9fde-79a3-85df-ef351febd2bb.jpeg",
+        "./assets/uploads/01a21aad-d439-7083-9627-c0bcb5e1c9bd/QJqU2nbXc7MPTbABxzHl94ENEzB3/sphere-1/01a23791-9f63-7e18-bf87-e58ed0121c37.jpeg",
+        "./assets/uploads/01a21aad-d439-7083-9627-c0bcb5e1c9bd/QJqU2nbXc7MPTbABxzHl94ENEzB3/sphere-2/01a23791-a020-793d-8e5f-8e84c9d5c294.jpeg",
+        "./assets/uploads/01a21aad-d439-7083-9627-c0bcb5e1c9bd/QJqU2nbXc7MPTbABxzHl94ENEzB3/sphere-3/01a23791-a30d-7d0d-84f1-d921aef279c5.jpeg",
+        "./assets/uploads/01a21aad-d439-7083-9627-c0bcb5e1c9bd/QJqU2nbXc7MPTbABxzHl94ENEzB3/sphere-4/01a23791-a3e8-7f73-b78e-1abcd0e0fdcc.jpeg",
+        "./assets/uploads/01a21aad-d439-7083-9627-c0bcb5e1c9bd/QJqU2nbXc7MPTbABxzHl94ENEzB3/sphere-5/01a23791-a5e3-7578-913b-a2d2d3ae8b36.jpeg",
+        "./assets/uploads/01a21aad-d439-7083-9627-c0bcb5e1c9bd/QJqU2nbXc7MPTbABxzHl94ENEzB3/sphere-6/01a23791-a65d-7715-a7e5-349d970e2cb1.jpeg",
+        "./assets/uploads/01a21aad-d439-7083-9627-c0bcb5e1c9bd/QJqU2nbXc7MPTbABxzHl94ENEzB3/sphere-7/01a23791-a84d-7485-8636-28dc29d9b46a.jpeg"
+      ],
+      "enableTextFly": false,
+      "lanternWishes": [
+        {
+          "name": "Mẹ",
+          "text": "Giáng Sinh an lành con gái nhé! Trời trở lạnh rồi, nhớ mặc ấm và ăn uống đầy đủ. Mẹ mong con lúc nào cũng được yêu thương như cách con thương mọi người."
+        },
+        {
+          "name": "Bố",
+          "text": "Chúc con gái của bố một mùa Noel thật ấm áp. Bố luôn tự hào về con — cứ vững vàng mà bước, nhà mình luôn ở phía sau con."
+        },
+        {
+          "name": "Bà ngoại",
+          "text": "Bà chúc cháu Noel vui vẻ, khoẻ mạnh, năm mới gặp nhiều may mắn. Rảnh thì về thăm bà, bà nấu món cháu thích nhất nhé!"
+        },
+        {
+          "name": "Hà",
+          "text": "Merry Christmas bà bạn thân! Noel này vẫn đi phố đi bộ, uống ca cao nóng với tui nha. Chúc bà luôn rạng rỡ và được thương thật nhiều!"
+        },
+        {
+          "name": "Tùng",
+          "text": "Chúc chị Giáng Sinh vui hết nấc! Mong ông già Noel mang tới cho chị thật nhiều quà… nhớ chia cho em một nửa đó nha 😆"
+        },
+        {
+          "name": "Chị Mai",
+          "text": "Chúc Linh một mùa Giáng Sinh an lành, kỳ nghỉ thật trọn vẹn và năm mới nhiều thành công. Cảm ơn em vì một năm làm việc cùng nhau thật vui!"
+        },
+        {
+          "name": "Cả nhóm",
+          "text": "Gửi Linh — thành viên đáng yêu nhất hội! Chúc cậu Noel ấm áp, năm mới bùng nổ, và mình sẽ còn đi thật nhiều chuyến cùng nhau nữa nhé!"
+        },
+        {
+          "name": "Bé Su",
+          "text": "Cô Linh ơi, con chúc cô Giáng Sinh vui vẻ, được ông già Noel tặng nhiều quà, và Tết này lại dẫn con đi ăn kem nha!"
+        }
+      ],
+      "particleImage": null,
+      "passcodeTitle": "Quà Giáng Sinh cho Linh",
+      "photoCaptions": [
+        "Lần đầu gặp nhau",
+        "Phố cổ lên đèn",
+        "Đêm Noel nhà thờ Lớn",
+        "Đà Lạt se lạnh",
+        "Cùng trang trí cây thông",
+        "Món quà bất ngờ",
+        "Bữa tối Giáng Sinh",
+        "Tuyết đầu mùa Sa Pa"
+      ],
+      "recipientName": "Linh",
+      "enableLanterns": true,
+      "enableLuckyBag": false,
+      "enablePasscode": true,
+      "enableCountdown": true,
+      "passcodeSubtitle": "Gợi ý: đêm Noel (ngày + tháng)",
+      "enableMorphEffect": true,
+      "enableWebsiteInfo": false,
+      "finaleSceneSwitch": true,
+      "enableSphereFlyingImages": false
+    }
+  }
+}

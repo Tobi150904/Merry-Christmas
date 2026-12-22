@@ -1,0 +1,530 @@
+<!doctype html>
+
+<html lang="vi">
+<head>
+
+
+<meta charset="utf-8"/>
+
+
+
+
+
+
+
+<!-- Dịch theo ?lang=us … (Google Dịch): chỉ chữ cố định — xem js/nm/i18n.js -->
+
+<!-- Màn đang tải: chưa chắc người xem là tiếng Việt → ẩn chữ [data-fg-loading] (còn vòng xoay) tới khi js/nm/main.js điền
+         bản dịch (i18nReady → applyStatic) — không lộ "Đang chuẩn bị món quà…" tiếng Việt trước khi Google kịp dịch -->
+<script>
+        (function () {
+            var d = document.documentElement, q = '', pick = '';
+            try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) { }
+            try { pick = localStorage.getItem('festgift_lang_user_selected') ? (localStorage.getItem('festgift_language') || '') : ''; } catch (e) { }
+            if (q ? (q === 'vi' || q === 'vn') : /^vi/i.test(pick || navigator.language || '')) return;
+            d.classList.add('fg-ld-wait');
+            var st = document.createElement('style');
+            st.textContent = 'html.fg-ld-wait [data-fg-loading]{visibility:hidden!important}';
+            document.head.appendChild(st);
+            addEventListener('festgift:language', function (e) { if ((e.detail && e.detail.language) === 'vi') d.classList.remove('fg-ld-wait'); });
+            setTimeout(function () { d.classList.remove('fg-ld-wait'); }, 6000);
+        })();
+    </script>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<!-- CHIỀU CAO MÀN HÌNH THẬT cho CSS (styles/nm.css): --vh = 1% vùng nhìn thấy (innerHeight), --app-h = cả chiều cao.
+         vh của trình duyệt điện thoại = chiều cao khi thanh công cụ đã thu (Safari, Chrome, Zalo, Messenger…) → lớn hơn vùng
+         nhìn thấy → nút đáy bị che, nội dung tràn. Chạy trước khi vẽ lần đầu; cập nhật khi xoay / đổi cỡ / thanh công cụ đổi. -->
+<script>
+    (function () {
+        var root = document.documentElement, last = '', raf = 0;
+        function apply() {
+            raf = 0;
+            var h = window.innerHeight || root.clientHeight, w = window.innerWidth || root.clientWidth;
+            if (!h || !w) return;
+            var key = w + 'x' + h;
+            if (key === last) return;
+            last = key;
+            root.style.setProperty('--vh', (h / 100) + 'px');
+            root.style.setProperty('--app-h', h + 'px');
+        }
+        function soon() { if (!raf) raf = requestAnimationFrame(apply); }
+        apply();
+        addEventListener('resize', soon);
+        addEventListener('pageshow', apply);
+        // iOS đổi chiều màn hình: kích thước báo trễ vài nhịp
+        addEventListener('orientationchange', function () { setTimeout(apply, 120); setTimeout(apply, 420); });
+        if (window.visualViewport) visualViewport.addEventListener('resize', soon);
+    })();
+    </script>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Giáng Sinh" name="apple-mobile-web-app-title"/>
+<!-- Biểu tượng Noel (ảnh ChatGPT: tools/art/prompts-xmas-v3.json → xmas3-process.mjs). Người tạo có ảnh biểu tượng riêng thì main.js thay vào -->
+<link href="./assets/icons/xmas-180.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="./assets/icons/xmas-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="./assets/icons/xmas-180.png" rel="icon" sizes="180x180" type="image/png"/>
+<meta content="#01030a" name="theme-color"/>
+
+
+
+
+
+
+
+<!-- SEO / chia sẻ — quà Giáng Sinh (không ghi năm cố định: dùng được nhiều năm) -->
+<meta content="Món quà Giáng Sinh 3D: vòng nguyệt quế khoá số, lau ô kính đóng băng, cây thông hạt sáng, quả cầu tuyết ký ức, quả châu lời chúc, thư Giáng Sinh và đêm Thánh có xe tuần lộc bay ngang trăng." name="description"/>
+<meta content="giáng sinh, noel, merry christmas, thiệp giáng sinh 3D, quà noel online, lời chúc giáng sinh, cây thông noel" name="keywords"/>
+<meta content="Món Quà Nhỏ" name="author"/>
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+<meta content="Merry Christmas — Một món quà Giáng Sinh dành riêng cho bạn" property="og:title"/>
+<meta content="Lau ô kính đóng băng, thắp sáng cây thông và nhận những lời chúc Giáng Sinh." property="og:description"/>
+<!-- Ảnh bìa khi chia sẻ link (Zalo, Messenger, Facebook): JPEG 1200×628 cho mọi trình đọc link -->
+<meta content="./assets/og/cover.jpg" property="og:image"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="628" property="og:image:height"/>
+<meta content="Hộp quà Giáng Sinh toả sáng giữa đêm tuyết" property="og:image:alt"/>
+<meta content="Món Quà Nhỏ" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Merry Christmas — Một món quà Giáng Sinh dành riêng cho bạn" name="twitter:title"/>
+<meta content="./assets/og/cover.jpg" name="twitter:image"/>
+<title>Merry Christmas</title>
+
+
+<!-- Pacifico: chữ hạt + chữ pháo hoa (nét dày, đủ dấu tiếng Việt) · Dancing Script: thư, tiêu đề · Playfair Display: số năm · Be Vietnam Pro: giao diện -->
+<link href="./fonts.css" rel="stylesheet"/>
+<link href="./styles/nm.css?v=20261221-2" rel="stylesheet"/>
+<style id="bg3d">
+html,body{background:#05070f}
+#snow{position:fixed!important;left:0;top:0;width:100vw;height:100vh;z-index:0;display:block;pointer-events:auto;touch-action:none;background:#05070f}
+/* Transparent effect layer. Real coverage is handled by the renderer, not CSS blending. */
+#webglCanvas{z-index:1;mix-blend-mode:normal;opacity:1;pointer-events:none}
+/* The lock remains usable while empty areas pass pointer/touch gestures through to the 3D background. */
+#lock{pointer-events:none}#lock>*{pointer-events:auto}
+
+</style>
+
+</head>
+<body>
+<canvas aria-hidden="true" id="snow"></canvas>
+<div aria-hidden="true" id="google_translate_element" style="display:none"></div>
+<!-- Chữ cố định cho JS (mẫu birthday-v3): Google Dịch (?lang=us …) dịch sẵn cùng trang, js/nm/i18n.js → T() lấy ra.
+         {0}… là chỗ đặt tên / số — không dịch. Thêm chữ cố định mới trong JS thì thêm vào đây. Nội dung người gửi không nằm ở đây. -->
+<!-- Câu MẪU của trang tạo (tools/i18n-templates.mjs sinh ra — đừng sửa tay): người tạo dùng nguyên câu mẫu thì trang quà dịch theo người xem -->
+<div aria-hidden="true" class="i18n-text" id="i18nTpl">
+<p data-t="tpl0" data-tpl="">Quà Giáng Sinh</p>
+<p data-t="tpl1" data-tpl="">Gợi ý: đêm Noel (ngày + tháng)</p>
+<p data-t="tpl2" data-tpl="">Quả cầu ký ức</p>
+<p data-t="tpl3" data-tpl="">Giáng Sinh an lành</p>
+<p data-t="tpl4" data-tpl="">Bình an và hạnh phúc</p>
+<p data-t="tpl5" data-tpl="">Vạn sự như ý</p>
+<p data-t="tpl6" data-tpl="">Tấn tài tấn lộc</p>
+<p data-t="tpl7" data-tpl="">Sức khoẻ dồi dào</p>
+<p data-t="tpl8" data-tpl="">Tiền vào như nước</p>
+<p data-t="tpl9" data-tpl="">Chúc bạn một mùa Giáng Sinh ấm áp, bình an và thật nhiều niềm vui!</p>
+<p data-t="tpl10" data-tpl="">Đêm nay phố lên đèn, chuông nhà thờ ngân vang, và mình muốn gửi đến bạn một lời chúc thật ấm.</p>
+<p data-t="tpl11" data-tpl="">Cảm ơn bạn vì đã đi cùng mình qua thêm một năm — những ngày vui, cả những ngày mệt, bạn vẫn luôn ở đó.</p>
+<p data-t="tpl12" data-tpl="">Giáng Sinh này, chúc bạn bình an, hạnh phúc và được ở cạnh những người mình thương.</p>
+<p data-t="tpl13" data-tpl="">Bốc lì xì may mắn</p>
+<p data-t="tpl14" data-tpl="">Quà Giáng Sinh cho Linh</p>
+<p data-t="tpl15" data-tpl="">Ấm áp bên người thương</p>
+<p data-t="tpl16" data-tpl="">Mẹ</p>
+<p data-t="tpl17" data-tpl="">Giáng Sinh an lành con gái nhé, nhớ mặc ấm và ăn uống đầy đủ.</p>
+<p data-t="tpl18" data-tpl="">Hà</p>
+<p data-t="tpl19" data-tpl="">Noel này vẫn đi chơi phố đi bộ với tui nha! Chúc bà luôn rạng rỡ.</p>
+<p data-t="tpl20" data-tpl="">Tùng</p>
+<p data-t="tpl21" data-tpl="">Merry Christmas chị! Chúc chị ông già Noel mang tới thật nhiều quà.</p>
+<p data-t="tpl22" data-tpl="">Cả nhóm</p>
+<p data-t="tpl23" data-tpl="">Chúc Linh một mùa Giáng Sinh ấm áp, bình an và thật nhiều niềm vui.</p>
+<p data-t="tpl24" data-tpl="">Đêm nay phố lên đèn, nhà thờ ngân chuông, và anh chỉ muốn được ở cạnh em.</p>
+<p data-t="tpl25" data-tpl="">Cảm ơn em vì đã đi cùng anh qua thêm một năm — những ngày vui, cả những ngày mệt, em vẫn luôn ở đó.</p>
+<p data-t="tpl26" data-tpl="">Giáng Sinh này, mong em thật bình an, ấm áp, và mình sẽ còn cùng nhau đón thật nhiều mùa Noel nữa.</p>
+<p data-t="tpl27" data-tpl="">Gợi ý: ngày Giáng Sinh (ngày + tháng)</p>
+<p data-t="tpl28" data-tpl="">Gợi ý: ngày đầu tiên của năm mới (ngày + tháng)</p>
+<p data-t="tpl29" data-tpl="">Gợi ý: ngày sinh của bạn (ngày + tháng)</p>
+<p data-t="tpl30" data-tpl="">Gợi ý: sinh nhật của mình (ngày + tháng)</p>
+<p data-t="tpl31" data-tpl="">Gợi ý: ngày mình quen nhau (ngày + tháng)</p>
+<p data-t="tpl32" data-tpl="">Gợi ý: ngày mình chính thức yêu nhau (ngày + tháng)</p>
+<p data-t="tpl33" data-tpl="">Gợi ý: ngày cưới của mình (ngày + tháng)</p>
+<p data-t="tpl34" data-tpl="">Gợi ý: ngày con chào đời (ngày + tháng)</p>
+<p data-t="tpl35" data-tpl="">Gợi ý: năm mình gặp nhau (4 số)</p>
+<p data-t="tpl36" data-tpl="">Gợi ý: 4 số cuối điện thoại của mình</p>
+<p data-t="tpl37" data-tpl="">Noel ấm áp</p>
+<p data-t="tpl38" data-tpl="">Mùa đông không lạnh</p>
+<p data-t="tpl39" data-tpl="">An lành bên nhau</p>
+<p data-t="tpl40" data-tpl="">Ước gì được nấy</p>
+<p data-t="tpl41" data-tpl="">Đêm Thánh bình an</p>
+<p data-t="tpl42" data-tpl="">Năm mới rực rỡ</p>
+<p data-t="tpl43" data-tpl="">Yêu em nhiều lắm</p>
+<p data-t="tpl44" data-tpl="">Thương anh nhiều lắm</p>
+<p data-t="tpl45" data-tpl="">Noel có anh rồi</p>
+<p data-t="tpl46" data-tpl="">Noel có em rồi</p>
+<p data-t="tpl47" data-tpl="">Mãi bên nhau nhé</p>
+<p data-t="tpl48" data-tpl="">Em là món quà của anh</p>
+<p data-t="tpl49" data-tpl="">Nắm tay đi ngắm đèn</p>
+<p data-t="tpl50" data-tpl="">Mùa đông này có nhau</p>
+<p data-t="tpl51" data-tpl="">Cảm ơn vợ yêu</p>
+<p data-t="tpl52" data-tpl="">Cảm ơn chồng yêu</p>
+<p data-t="tpl53" data-tpl="">Nhà mình luôn ấm áp</p>
+<p data-t="tpl54" data-tpl="">Bên nhau trọn đời</p>
+<p data-t="tpl55" data-tpl="">Thương mình nhiều lắm</p>
+<p data-t="tpl56" data-tpl="">Cả nhà bình an</p>
+<p data-t="tpl57" data-tpl="">Bố mẹ mạnh khoẻ</p>
+<p data-t="tpl58" data-tpl="">Gia đình ấm êm</p>
+<p data-t="tpl59" data-tpl="">Con yêu bố mẹ</p>
+<p data-t="tpl60" data-tpl="">Ông bà sống lâu</p>
+<p data-t="tpl61" data-tpl="">Nhà mình sum vầy</p>
+<p data-t="tpl62" data-tpl="">Con luôn nhớ nhà</p>
+<p data-t="tpl63" data-tpl="">Con ngoan con giỏi</p>
+<p data-t="tpl64" data-tpl="">Ông già Noel tới rồi</p>
+<p data-t="tpl65" data-tpl="">Lớn khôn từng ngày</p>
+<p data-t="tpl66" data-tpl="">Bố mẹ yêu con</p>
+<p data-t="tpl67" data-tpl="">Cháu yêu của bà</p>
+<p data-t="tpl68" data-tpl="">Noel thật vui nha</p>
+<p data-t="tpl69" data-tpl="">Quà nhiều hết chỗ</p>
+<p data-t="tpl70" data-tpl="">Cảm ơn vì tất cả</p>
+<p data-t="tpl71" data-tpl="">Bạn thân mãi đỉnh</p>
+<p data-t="tpl72" data-tpl="">Team mình số một</p>
+<p data-t="tpl73" data-tpl="">Nghỉ lễ thật đã</p>
+<p data-t="tpl74" data-tpl="">Năm mới bùng nổ</p>
+<p data-t="tpl75" data-tpl="">Tri ân thầy cô</p>
+<p data-t="tpl76" data-tpl="">Lần đầu gặp nhau</p>
+<p data-t="tpl77" data-tpl="">Noel đầu tiên bên nhau</p>
+<p data-t="tpl78" data-tpl="">Hẹn hò ngày lạnh</p>
+<p data-t="tpl79" data-tpl="">Phố cổ lên đèn</p>
+<p data-t="tpl80" data-tpl="">Đêm Noel nhà thờ</p>
+<p data-t="tpl81" data-tpl="">Chuyến đi Đà Lạt</p>
+<p data-t="tpl82" data-tpl="">Món quà bất ngờ</p>
+<p data-t="tpl83" data-tpl="">Kỷ niệm bên nhau</p>
+<p data-t="tpl84" data-tpl="">Cả nhà quây quần</p>
+<p data-t="tpl85" data-tpl="">Cùng trang trí cây thông</p>
+<p data-t="tpl86" data-tpl="">Bữa tối Giáng Sinh</p>
+<p data-t="tpl87" data-tpl="">Con và ông già Noel</p>
+<p data-t="tpl88" data-tpl="">Noel năm ngoái</p>
+<p data-t="tpl89" data-tpl="">Ngày bé xíu</p>
+<p data-t="tpl90" data-tpl="">Về thăm ông bà</p>
+<p data-t="tpl91" data-tpl="">Mùa đông năm ấy</p>
+<p data-t="tpl92" data-tpl="">Tiệc Noel cả nhóm</p>
+<p data-t="tpl93" data-tpl="">Trao quà bí mật</p>
+<p data-t="tpl94" data-tpl="">Dạo phố ngày lạnh</p>
+<p data-t="tpl95" data-tpl="">Chuyến đi đáng nhớ</p>
+<p data-t="tpl96" data-tpl="">Sinh nhật bất ngờ</p>
+<p data-t="tpl97" data-tpl="">Hội bạn thân</p>
+<p data-t="tpl98" data-tpl="">Bố mẹ</p>
+<p data-t="tpl99" data-tpl="">Giáng Sinh an lành con nhé! Trời lạnh nhớ mặc ấm, ăn uống đầy đủ. Bố mẹ luôn tự hào về con và mong con mãi bình an, vui vẻ.</p>
+<p data-t="tpl100" data-tpl="">Mẹ chúc con một mùa Noel thật ấm áp. Dù đi đâu, làm gì, nhớ rằng nhà mình luôn đợi con về.</p>
+<p data-t="tpl101" data-tpl="">Bố</p>
+<p data-t="tpl102" data-tpl="">Chúc con của bố Giáng Sinh vui vẻ. Cứ vững vàng mà bước, bố luôn ở phía sau con.</p>
+<p data-t="tpl103" data-tpl="">Ông bà</p>
+<p data-t="tpl104" data-tpl="">Ông bà chúc cháu Noel thật vui, ngoan ngoãn, khoẻ mạnh và được ông già Noel tặng thật nhiều quà.</p>
+<p data-t="tpl105" data-tpl="">Anh chị</p>
+<p data-t="tpl106" data-tpl="">Merry Christmas em! Chúc em mùa đông này ấm áp, mọi điều ước đều thành sự thật.</p>
+<p data-t="tpl107" data-tpl="">Em út</p>
+<p data-t="tpl108" data-tpl="">Chúc anh chị Giáng Sinh vui hết nấc! Nhớ chia quà cho em với nha 😆</p>
+<p data-t="tpl109" data-tpl="">Con chúc bố mẹ Giáng Sinh an lành, luôn khoẻ mạnh và vui vẻ. Năm nay con sẽ về nhà sớm hơn nhé!</p>
+<p data-t="tpl110" data-tpl="">Người yêu</p>
+<p data-t="tpl111" data-tpl="">Giáng Sinh này anh chỉ mong được nắm tay em đi ngắm đèn. Cảm ơn em đã đến bên anh. Yêu em!</p>
+<p data-t="tpl112" data-tpl="">Noel này có anh là đủ ấm rồi. Cảm ơn anh vì luôn kiên nhẫn và thương em thật nhiều.</p>
+<p data-t="tpl113" data-tpl="">Vợ / chồng</p>
+<p data-t="tpl114" data-tpl="">Cảm ơn mình vì đã cùng nhau vun đắp tổ ấm này. Giáng Sinh an lành, mãi thương mình!</p>
+<p data-t="tpl115" data-tpl="">Bạn thân</p>
+<p data-t="tpl116" data-tpl="">Noel này vẫn đi chơi phố đi bộ với tui nha! Chúc bà luôn rạng rỡ, được thương thật nhiều.</p>
+<p data-t="tpl117" data-tpl="">Hội bạn</p>
+<p data-t="tpl118" data-tpl="">Merry Christmas cả nhóm! Chúc năm mới thật nhiều chuyến đi, thật nhiều tiếng cười bên nhau.</p>
+<p data-t="tpl119" data-tpl="">Bạn cùng lớp</p>
+<p data-t="tpl120" data-tpl="">Chúc bạn Giáng Sinh vui vẻ, học hành suôn sẻ và năm mới gặp thật nhiều điều may mắn!</p>
+<p data-t="tpl121" data-tpl="">Đồng nghiệp</p>
+<p data-t="tpl122" data-tpl="">Chúc bạn một mùa Giáng Sinh vui vẻ, nghỉ lễ thật đã và năm mới bùng nổ.</p>
+<p data-t="tpl123" data-tpl="">Sếp</p>
+<p data-t="tpl124" data-tpl="">Cảm ơn anh/chị vì đã dẫn dắt và tin tưởng cả team trong năm qua. Chúc anh/chị Giáng Sinh an lành!</p>
+<p data-t="tpl125" data-tpl="">Thầy cô</p>
+<p data-t="tpl126" data-tpl="">Em kính chúc thầy/cô Giáng Sinh an lành, luôn mạnh khoẻ và hạnh phúc bên gia đình.</p>
+<p data-t="tpl127" data-tpl="">Học trò</p>
+<p data-t="tpl128" data-tpl="">Cô chúc các con Noel vui vẻ, chăm ngoan và đạt thật nhiều thành tích trong năm mới.</p>
+<p data-t="tpl129" data-tpl="">Hàng xóm</p>
+<p data-t="tpl130" data-tpl="">Chúc gia đình mình Giáng Sinh ấm áp, an khang. Cảm ơn vì luôn là những người hàng xóm tuyệt vời!</p>
+<p data-t="tpl131" data-tpl="">Khách hàng</p>
+<p data-t="tpl132" data-tpl="">Cảm ơn quý khách đã đồng hành cùng chúng tôi. Kính chúc quý khách và gia đình mùa lễ hội an lành, thịnh vượng.</p>
+<p data-t="tpl133" data-tpl="">Giáng Sinh</p>
+<p data-t="tpl134" data-tpl="">An Lành</p>
+<p data-t="tpl135" data-tpl="">Yêu Em</p>
+<p data-t="tpl136" data-tpl="">Mãi Bên Nhau</p>
+<p data-t="tpl137" data-tpl="">Thương Anh</p>
+<p data-t="tpl138" data-tpl="">Cả Nhà</p>
+<p data-t="tpl139" data-tpl="">Bình An</p>
+<p data-t="tpl140" data-tpl="">Con Yêu Bố Mẹ</p>
+<p data-t="tpl141" data-tpl="">Team Tuyệt Vời</p>
+<p data-t="tpl142" data-tpl="">Noel Ấm Áp</p>
+<p data-t="tpl143" data-tpl="">Hạnh Phúc</p>
+<p data-t="tpl144" data-tpl="">Noel này, mong mọi điều tốt đẹp nhất sẽ đến với bạn. Cảm ơn vì đã luôn ở bên.</p>
+<p data-t="tpl145" data-tpl="">Merry Christmas! Chúc bạn một mùa đông thật ấm, ước mơ nào cũng thành sự thật.</p>
+<p data-t="tpl146" data-tpl="">Giáng Sinh này, cảm ơn em đã là món quà đẹp nhất của anh. Yêu em!</p>
+<p data-t="tpl147" data-tpl="">Cảm ơn em vì một năm tuyệt vời. Noel này mình cùng nhau đi ngắm đèn nhé!</p>
+<p data-t="tpl148" data-tpl="">Cảm ơn anh vì đã luôn ở bên. Chúc anh Giáng Sinh ấm áp và một năm mới thật rực rỡ!</p>
+<p data-t="tpl149" data-tpl="">Chúc cả nhà mình Giáng Sinh an lành, mạnh khoẻ và luôn đầy ắp tiếng cười.</p>
+<p data-t="tpl150" data-tpl="">Con chúc bố mẹ Giáng Sinh an lành, luôn khoẻ mạnh và vui vẻ. Con yêu bố mẹ!</p>
+<p data-t="tpl151" data-tpl="">Chúc con một Giáng Sinh thật vui, ngoan ngoãn và luôn khoẻ mạnh. Bố mẹ yêu con!</p>
+<p data-t="tpl152" data-tpl="">Chúc bạn thân Noel vui hết nấc, năm mới bùng nổ và mãi là cạ cứng của nhau nhé!</p>
+<p data-t="tpl153" data-tpl="">Cảm ơn cả team vì một năm tuyệt vời. Chúc mọi người Giáng Sinh an lành và năm mới thật nhiều thành công!</p>
+<p data-t="tpl154" data-tpl="">Kính chúc thầy/cô Giáng Sinh bình an, hạnh phúc bên gia đình. Em cảm ơn thầy/cô rất nhiều!</p>
+<p data-t="tpl155" data-tpl="">Đêm nay phố lên đèn, chuông nhà thờ ngân vang, và anh chỉ muốn được ở cạnh em.</p>
+<p data-t="tpl156" data-tpl="">Giáng Sinh này, mong em thật bình an, ấm áp, và mình sẽ còn cùng nhau đón thật nhiều mùa Noel nữa. 🎄</p>
+<p data-t="tpl157" data-tpl="">Ông già Noel hỏi anh năm nay muốn quà gì. Anh bảo: “Cho con xin một người hay cười, hay dỗi và thương con nhất.” Ông cười: “Con có rồi mà!” 🎅</p>
+<p data-t="tpl158" data-tpl="">Ừ thì có rồi, nên anh chỉ xin thêm một điều: năm nào cũng được đi ngắm đèn, uống ca cao nóng với em như thế này.</p>
+<p data-t="tpl159" data-tpl="">Merry Christmas người thương của anh!</p>
+<p data-t="tpl160" data-tpl="">Có những mùa đông trôi qua rất vội, nhưng mùa đông có em thì anh chỉ muốn sống chậm lại — để nhớ thật kỹ ánh mắt em lúc cười, bàn tay em nắm lấy tay anh giữa phố đông.</p>
+<p data-t="tpl161" data-tpl="">Một năm qua mình đã đi cùng nhau qua bao nhiêu chuyện: có hân hoan, có vụng về, có cả những lần giận dỗi rồi lại làm lành. Anh biết ơn tất cả, vì nhờ vậy anh hiểu em nhiều hơn và thương em nhiều hơn.</p>
+<p data-t="tpl162" data-tpl="">Đêm Noel này anh không ước gì lớn lao, chỉ mong mình mãi là nơi bình yên của nhau. Giáng Sinh an lành nhé, người anh thương nhất. ❤️</p>
+<p data-t="tpl163" data-tpl="">Giáng Sinh năm nay em không cần quà gì đâu, vì món quà lớn nhất của em đang đọc lá thư này rồi.</p>
+<p data-t="tpl164" data-tpl="">Cảm ơn anh vì những buổi tối đón em tan làm giữa trời lạnh, vì những lần kiên nhẫn nghe em kể chuyện không đầu không cuối, vì đã luôn ở đây mỗi khi em cần.</p>
+<p data-t="tpl165" data-tpl="">Chúc anh một mùa Noel thật ấm áp, công việc suôn sẻ và luôn khoẻ mạnh. Mình cùng nhau đón thật nhiều mùa Giáng Sinh nữa anh nhé! 🎄</p>
+<p data-t="tpl166" data-tpl="">Noel tới rồi mà anh chưa nói “Merry Christmas” với em sớm nhất… nên em nói trước luôn nè: Merry Christmas anh yêu! 🎅</p>
+<p data-t="tpl167" data-tpl="">Năm nay em ngoan lắm, nên em xin ông già Noel một món quà: một người hiền hiền, hay chiều em, chịu dắt em đi ăn và chở em đi ngắm đèn. Ông bảo người đó đang đọc thư này đấy.</p>
+<p data-t="tpl168" data-tpl="">Thương anh nhiều lắm!</p>
+<p data-t="tpl169" data-tpl="">Năm nay mình lại đón Giáng Sinh ở hai nơi. Nhưng em tin khoảng cách chỉ làm nỗi nhớ dài thêm, chứ không làm tình cảm vơi đi.</p>
+<p data-t="tpl170" data-tpl="">Tối nay khi anh ngắm đèn ở nơi đó, hãy nhớ có một người ở đây cũng đang nhìn lên cùng một bầu trời và nghĩ về anh.</p>
+<p data-t="tpl171" data-tpl="">Chúc anh Giáng Sinh an lành, ấm áp. Mùa Noel sau, mình nhất định sẽ ở cạnh nhau. 💌</p>
+<p data-t="tpl172" data-tpl="">Cảm ơn em — người vợ đã cùng anh vun đắp tổ ấm này qua bao mùa đông.</p>
+<p data-t="tpl173" data-tpl="">Những bữa cơm nóng mỗi tối, tiếng cười của các con, góc nhà có cây thông nhỏ em tự tay trang trí… tất cả làm nên Giáng Sinh đẹp nhất của anh.</p>
+<p data-t="tpl174" data-tpl="">Chúc em luôn mạnh khoẻ, xinh đẹp và hạnh phúc. Anh thương em nhiều hơn mỗi ngày. 🎄</p>
+<p data-t="tpl175" data-tpl="">Một năm nữa lại sắp qua, cảm ơn anh vì đã luôn là chỗ dựa vững chắc cho em và cả nhà.</p>
+<p data-t="tpl176" data-tpl="">Em biết anh đã vất vả nhiều, có những điều anh lặng lẽ gánh mà chẳng kể ra. Đêm Noel này em chỉ muốn nói: em thấy hết, và em biết ơn anh lắm.</p>
+<p data-t="tpl177" data-tpl="">Chúc chồng yêu luôn khoẻ mạnh, bình an và mãi vui vẻ bên vợ con. Giáng Sinh an lành nhé! ❤️</p>
+<p data-t="tpl178" data-tpl="">Mùa Giáng Sinh lại về, con nhớ những đêm Noel bé xíu được bố mẹ dắt đi xem hang đá, nhớ cả chiếc tất treo đầu giường mà sáng ra luôn có quà.</p>
+<p data-t="tpl179" data-tpl="">Giờ con đã lớn, đi xa hơn, bận rộn hơn, nhưng nhà mình vẫn là nơi ấm áp nhất con muốn trở về.</p>
+<p data-t="tpl180" data-tpl="">Con chúc bố mẹ thật khoẻ mạnh, bình an và vui vẻ. Con yêu bố mẹ nhiều lắm! ❤️</p>
+<p data-t="tpl181" data-tpl="">Chúc cả nhà mình một mùa Giáng Sinh an lành, ấm áp, nhà nhà rộn tiếng cười.</p>
+<p data-t="tpl182" data-tpl="">Mong tối nay mình có một bữa cơm sum vầy, một cây thông lấp lánh và thật nhiều câu chuyện vui để kể cho nhau nghe.</p>
+<p data-t="tpl183" data-tpl="">Cảm ơn mọi người vì luôn yêu thương và che chở cho nhau. Năm mới, chúc cả nhà thật nhiều sức khoẻ và bình an! 🎄</p>
+<p data-t="tpl184" data-tpl="">Cháu kính chúc ông bà một mùa Giáng Sinh thật an lành.</p>
+<p data-t="tpl185" data-tpl="">Cháu nhớ những buổi tối được ông kể chuyện, được bà ủ ấm đôi tay mỗi khi trời trở lạnh. Bây giờ cháu ít về hơn, nhưng lúc nào cũng nhớ ông bà.</p>
+<p data-t="tpl186" data-tpl="">Chúc ông bà luôn mạnh khoẻ, sống lâu trăm tuổi để con cháu được quây quần thật nhiều mùa Noel nữa. Cháu yêu ông bà! ❤️</p>
+<p data-t="tpl187" data-tpl="">Lớn lên cùng nhau, cãi nhau cũng nhiều mà thương nhau cũng lắm.</p>
+<p data-t="tpl188" data-tpl="">Cảm ơn vì luôn là người đầu tiên đứng về phía mình, dù chỉ là chia nửa chiếc bánh hay gánh giúp một trận mắng của mẹ.</p>
+<p data-t="tpl189" data-tpl="">Chúc Giáng Sinh vui vẻ, năm mới thật nhiều may mắn. Mãi là anh chị em tốt nhất của nhau nhé! 🎁</p>
+<p data-t="tpl190" data-tpl="">Đêm nay ông già Noel sẽ cưỡi xe tuần lộc bay ngang qua nhà mình đó — con ngủ ngoan để ông ghé nhé!</p>
+<p data-t="tpl191" data-tpl="">Cả năm qua con đã rất giỏi: biết tự xúc cơm, biết chào ông bà, biết nhường đồ chơi cho bạn. Bố mẹ tự hào về con lắm.</p>
+<p data-t="tpl192" data-tpl="">Chúc con một Giáng Sinh thật vui, luôn khoẻ mạnh, ngoan ngoãn và tràn đầy tiếng cười. Bố mẹ yêu con! 🎅</p>
+<p data-t="tpl193" data-tpl="">Một năm nữa con lại lớn thêm — cao hơn, chững chạc hơn và có những ước mơ của riêng mình.</p>
+<p data-t="tpl194" data-tpl="">Bố mẹ không mong con phải hoàn hảo, chỉ mong con luôn khoẻ mạnh, tự tin và biết rằng dù có chuyện gì, nhà mình luôn ở đây chờ con.</p>
+<p data-t="tpl195" data-tpl="">Chúc con Giáng Sinh an lành, học hành tấn tới và giữ mãi nụ cười thật tươi. 🌟</p>
+<p data-t="tpl196" data-tpl="">Một mùa Giáng Sinh nữa lại về rồi, cháu yêu ơi!</p>
+<p data-t="tpl197" data-tpl="">Chúc cháu ăn ngoan, học giỏi, luôn khoẻ mạnh và được ông già Noel tặng đúng món quà cháu mong nhất.</p>
+<p data-t="tpl198" data-tpl="">Nghỉ lễ về chơi nhé, mình cùng đi ngắm đèn và ăn kem thật đã! 🎁</p>
+<p data-t="tpl199" data-tpl="">Thêm một mùa Noel làm bạn của nhau rồi đó! Cảm ơn vì luôn ở đây, vui buồn gì cũng có nhau.</p>
+<p data-t="tpl200" data-tpl="">Nhớ những lần tám chuyện tới khuya, những chuyến đi bất chợt và cả những lúc mình lầy lội mà bạn vẫn chịu được.</p>
+<p data-t="tpl201" data-tpl="">Chúc bạn Giáng Sinh vui hết nấc, quà nhiều hết chỗ để, và nhớ dành cho mình một suất đi chơi phố nha! 🎁</p>
+<p data-t="tpl202" data-tpl="">Merry Christmas hội bạn thân đáng yêu nhất quả đất!</p>
+<p data-t="tpl203" data-tpl="">Cảm ơn mọi người vì những buổi tụ tập ồn ào, những chuyến đi chẳng cần lên kế hoạch và những lần ở cạnh nhau lúc khó khăn nhất.</p>
+<p data-t="tpl204" data-tpl="">Chúc cả nhóm Giáng Sinh thật vui, năm mới thật nhiều niềm vui — và nhất định phải đi thêm thật nhiều chuyến nữa nhé! 🎉</p>
+<p data-t="tpl205" data-tpl="">Có một điều mình giữ trong lòng khá lâu rồi, và đêm Giáng Sinh có lẽ là dịp đẹp nhất để nói ra.</p>
+<p data-t="tpl206" data-tpl="">Mỗi lần ở cạnh bạn, ngày thường cũng trở nên đặc biệt. Mình thích cách bạn cười, cách bạn quan tâm mọi người, và thích cả cảm giác mong chờ mỗi lần được gặp bạn.</p>
+<p data-t="tpl207" data-tpl="">Không cần trả lời ngay đâu. Chỉ mong Noel này bạn thật vui — và nếu được, cho mình cơ hội cùng bạn đi ngắm đèn nhé. 🎄</p>
+<p data-t="tpl208" data-tpl="">Nhân dịp Giáng Sinh, cảm ơn anh/chị vì đã đồng hành, hỗ trợ và chia sẻ trong suốt một năm qua.</p>
+<p data-t="tpl209" data-tpl="">Những dự án vất vả hay những đợt deadline dồn dập đều nhẹ nhàng hơn khi có một tập thể tuyệt vời như mọi người.</p>
+<p data-t="tpl210" data-tpl="">Chúc anh/chị và gia đình một mùa Noel an lành, sức khoẻ dồi dào và một năm mới thật nhiều thành công. ✨</p>
+<p data-t="tpl211" data-tpl="">Nhân dịp Giáng Sinh, em xin gửi tới thầy/cô lời chúc sức khoẻ và lòng biết ơn sâu sắc.</p>
+<p data-t="tpl212" data-tpl="">Cảm ơn thầy/cô vì những bài giảng tận tâm, những lời động viên đúng lúc và sự kiên nhẫn dành cho chúng em.</p>
+<p data-t="tpl213" data-tpl="">Kính chúc thầy/cô một mùa Noel bình an, hạnh phúc bên gia đình và luôn tràn đầy năng lượng trên bục giảng. 🌟</p>
+<p data-t="tpl214" data-tpl="">Chúc các con một mùa Giáng Sinh thật vui!</p>
+<p data-t="tpl215" data-tpl="">Một năm qua các con đã cố gắng rất nhiều. Từng bước tiến của các con, dù nhỏ thôi, cũng đáng quý vô cùng.</p>
+<p data-t="tpl216" data-tpl="">Chúc các con Noel ấm áp, luôn chăm ngoan, học giỏi và giữ mãi sự hồn nhiên đáng yêu này nhé! 🎄</p>
+<p data-t="tpl217" data-tpl="">Nhân dịp Giáng Sinh và năm mới, chúng tôi chân thành cảm ơn quý khách đã tin tưởng và đồng hành trong suốt thời gian qua.</p>
+<p data-t="tpl218" data-tpl="">Sự ủng hộ của quý khách là động lực để chúng tôi không ngừng hoàn thiện mỗi ngày.</p>
+<p data-t="tpl219" data-tpl="">Kính chúc quý khách và gia đình một mùa lễ hội an lành, hạnh phúc và một năm mới thịnh vượng. ✨</p>
+</div>
+<div aria-hidden="true" class="i18n-text" id="i18nText">
+<p data-t="loading">Đang chuẩn bị món quà…</p>
+<p data-t="openGift">Mở quà</p>
+<p data-t="del">Xoá</p>
+<p data-t="tapClose">Chạm để đóng</p>
+<p data-t="lockTo">Thân gửi <span class="notranslate" data-ph="0" translate="no">{0}</span></p>
+<p data-t="tapOpen">Chạm để mở món quà Giáng Sinh</p>
+<p data-t="wrongCode">Chưa đúng rồi, thử lại nhé!</p>
+<p data-t="wrongHint">Xem lại gợi ý phía trên nhé</p>
+<p data-t="autoOff">Tắt tự động phát</p>
+<p data-t="autoOn">Bật tự động phát</p>
+<p data-t="autoPlaying">Đang tự động phát</p>
+<p data-t="autoplay">Tự động phát</p>
+<p data-t="autoIsOn">Tự động phát: Bật</p>
+<p data-t="autoIsOff">Tự động phát: Tắt</p>
+<p data-t="fsExit">Thoát toàn màn hình</p>
+<p data-t="fsEnter">Toàn màn hình</p>
+<p data-t="musicOff">Tắt nhạc</p>
+<p data-t="musicOn">Bật nhạc</p>
+<p data-t="nx_frost">Nhìn ra ô cửa sổ</p>
+<p data-t="nx_tree">Thắp sáng cây thông</p>
+<p data-t="nx_wishes">Đón những lời chúc</p>
+<p data-t="nx_globe">Xem quả cầu ký ức</p>
+<p data-t="nx_ornaments">Đón mưa tuyết lời chúc</p>
+<p data-t="nx_letter">Mở thư Giáng Sinh</p>
+<p data-t="nx_finale">Ngắm đêm Thánh</p>
+<p data-t="nx_more">Tiếp tục</p>
+<p data-t="frostHint">Lấy ngón tay lau lớp sương trên ô kính</p>
+<p data-t="frostSub">Đêm nay tuyết rơi thật đẹp…</p>
+<p data-t="tapStar">Chạm vào ngôi sao để thắp sáng cây thông</p>
+<p data-t="treeName">Cây thông này thắp sáng dành cho <span class="notranslate" data-ph="0" translate="no">{0}</span></p>
+<p data-t="sleighTitle">Ông già Noel đang tới!</p>
+<p data-t="memTitle">Quả cầu ký ức</p>
+<p data-t="memName">Những khoảnh khắc cùng <span class="notranslate" data-ph="0" translate="no">{0}</span></p>
+<p data-t="shakeHint">Lắc điện thoại, vuốt hoặc chạm vào quả cầu tuyết</p>
+<p data-t="ornTitle">Mưa tuyết lời chúc</p>
+<p data-t="ornMany"><span class="notranslate" data-ph="0" translate="no">{0}</span> lời chúc dành cho <span class="notranslate" data-ph="1" translate="no">{1}</span></p>
+<p data-t="ornOne">Một lời chúc dành cho <span class="notranslate" data-ph="0" translate="no">{0}</span></p>
+<p data-t="you">bạn</p>
+<p data-t="tapOrn">Chạm vào tấm thiệp đang rơi để đọc lời chúc</p>
+<p data-t="wishFromLabel">Lời chúc từ</p>
+<p data-t="wishKicker">Lời chúc theo bông tuyết</p>
+<p data-t="wishClose">Chạm để đón lời chúc tiếp theo</p>
+<p data-t="openLetter">Mở thư</p>
+<p data-t="tapLetter">Chạm vào phong bì để mở thư</p>
+<p data-t="letterTo">Thân gửi <span class="notranslate" data-ph="0" translate="no">{0}</span>,</p>
+<p data-t="fnHint">Chạm lên bầu trời để bắn pháo hoa</p>
+<p data-t="endName">Giáng Sinh an lành, <span class="notranslate" data-ph="0" translate="no">{0}</span>! Chúc bạn một mùa Noel ấm áp, bình an và thật nhiều niềm vui!</p>
+<p data-t="endMsg">Chúc bạn một mùa Giáng Sinh ấm áp, bình an và thật nhiều niềm vui!</p>
+<p data-t="replay">Xem lại</p>
+<p data-t="replayTitle">Xem lại từ đầu</p>
+<p data-t="changeScene">Đổi cảnh</p>
+<p data-t="changeSceneTitle">Đổi phong cảnh đêm Noel</p>
+<p data-t="showText">Hiện chữ</p>
+<p data-t="hideText">Ẩn chữ</p>
+<p data-t="showTextTitle">Hiện lại lời chúc</p>
+<p data-t="hideTextTitle">Ẩn lời chúc để ngắm bầu trời</p>
+<p data-t="scenesTitle">Chọn phong cảnh đêm Noel</p>
+<p data-t="close">Đóng</p>
+<p data-t="sc_ducba">Nhà thờ Đức Bà Sài Gòn</p>
+<p data-t="sc_nhatholon">Nhà thờ Lớn Hà Nội</p>
+<p data-t="sc_dalat">Nhà thờ Con Gà Đà Lạt</p>
+<p data-t="sc_sapa">Nhà thờ đá Sa Pa</p>
+<p data-t="sc_tandinh">Nhà thờ Tân Định</p>
+<p data-t="sc_chatam">Nhà thờ Cha Tam</p>
+<p data-t="sc_phatdiem">Nhà thờ đá Phát Diệm</p>
+<p data-t="sc_buichu">Nhà thờ chính tòa Bùi Chu</p>
+<p data-t="sc_phunhai">Vương cung thánh đường Phú Nhai</p>
+<p data-t="sc_manglang">Nhà thờ Mằng Lăng</p>
+<p data-t="sc_kontum">Nhà thờ gỗ Kon Tum</p>
+<p data-t="sc_nhatrang">Nhà thờ đá Nha Trang</p>
+<p data-t="sc_hoankiem">Hồ Gươm – Tháp Rùa</p>
+<p data-t="sc_vanmieu">Văn Miếu – Quốc Tử Giám</p>
+<p data-t="sc_halong">Vịnh Hạ Long</p>
+<p data-t="sc_trangan">Tràng An – Ninh Bình</p>
+<p data-t="sc_hagiang">Mã Pí Lèng – Hà Giang</p>
+<p data-t="sc_fansipan">Đỉnh Fansipan</p>
+<p data-t="sc_hue">Đại Nội Huế – Ngọ Môn</p>
+<p data-t="sc_hoian">Phố cổ Hội An – Chùa Cầu</p>
+<p data-t="sc_caurong">Cầu Rồng Đà Nẵng</p>
+<p data-t="sc_cauvang">Cầu Vàng Bà Nà</p>
+<p data-t="sc_ponagar">Tháp Bà Po Nagar</p>
+<p data-t="sc_gadalat">Ga Đà Lạt</p>
+<p data-t="sc_benthanh">Chợ Bến Thành</p>
+<p data-t="sc_buudien">Bưu điện Trung tâm Sài Gòn</p>
+<p data-t="sc_landmark81">Landmark 81 – Sài Gòn</p>
+<p data-t="sc_phuquoc">Dinh Cậu – Phú Quốc</p>
+<p data-t="sc_cairang">Chợ nổi Cái Răng – Cần Thơ</p>
+<p data-t="sc_camau">Đất Mũi Cà Mau</p>
+<p data-t="sc_village">Làng tuyết cổ tích</p>
+<p data-t="sc_cabin">Nhà gỗ rừng thông</p>
+</div>
+<div class="notranslate" id="loading" translate="no"><div class="ld-ring"></div><span data-fg-loading="" data-i18n="loading">Đang chuẩn bị món quà…</span></div>
+<canvas id="webglCanvas"></canvas>
+<!-- Phụ kiện Noel quanh khung hình (main.js decor()): vòng hoa thông có đèn ở mép trên (tiền cảnh dưới đáy đã có trong phông làng Noel) -->
+<div aria-hidden="true" id="decor"><img alt="" class="dc-garland" draggable="false" onerror="this.remove()" src="./assets/xmas/garland.webp"/></div>
+<!-- 0. Màn khoá: vòng nguyệt quế + 4 quả châu thuỷ tinh treo trên vòng (mỗi số nhập sáng một quả) -->
+<section class="notranslate" hidden="" id="lock" translate="no">
+<div class="lk-top">
+<p class="lk-kicker"></p>
+<h1 class="lk-title"></h1>
+<p class="lk-hint"></p>
+</div>
+<div class="lk-stage">
+<div class="lk-medal">
+<i aria-hidden="true" class="lk-glow"></i>
+<img alt="" class="lk-wreath" draggable="false" src="./assets/xmas/wreath.webp"/>
+<div class="lk-disc"><svg aria-hidden="true" class="lk-flake" viewbox="0 0 48 48"><path d="M24 21L24 4.5M24 15.5L19.6 11.1M24 15.5L28.4 11.1M24 10.5L21 7.5M24 10.5L27 7.5M26.6 22.5L40.89 14.25M31.36 19.75L32.97 13.74M31.36 19.75L37.37 21.36M35.69 17.25L36.79 13.15M35.69 17.25L39.79 18.35M26.6 25.5L40.89 33.75M31.36 28.25L37.37 26.64M31.36 28.25L32.97 34.26M35.69 30.75L39.79 29.65M35.69 30.75L36.79 34.85M24 27L24 43.5M24 32.5L28.4 36.9M24 32.5L19.6 36.9M24 37.5L27 40.5M24 37.5L21 40.5M21.4 25.5L7.11 33.75M16.64 28.25L15.03 34.26M16.64 28.25L10.63 26.64M12.31 30.75L11.21 34.85M12.31 30.75L8.21 29.65M21.4 22.5L7.11 14.25M16.64 19.75L10.63 21.36M16.64 19.75L15.03 13.74M12.31 17.25L8.21 18.35M12.31 17.25L11.21 13.15M24 21L26.6 22.5L26.6 25.5L24 27L21.4 25.5L21.4 22.5Z"></path></svg><span class="lk-year"></span></div>
+<i aria-hidden="true" class="lk-seg" style="--a:-58deg"><img alt="" draggable="false" src="./assets/xmas/orn-1.webp"/></i><i aria-hidden="true" class="lk-seg" style="--a:-20deg"><img alt="" draggable="false" src="./assets/xmas/orn-2.webp"/></i><i aria-hidden="true" class="lk-seg" style="--a:20deg"><img alt="" draggable="false" src="./assets/xmas/orn-3.webp"/></i><i aria-hidden="true" class="lk-seg" style="--a:58deg"><img alt="" draggable="false" src="./assets/xmas/orn-5.webp"/></i>
+</div>
+<i aria-hidden="true" class="lk-light"></i>
+</div>
+<div class="lk-pad">
+<p aria-live="polite" class="lk-msg" role="status"></p>
+<div aria-hidden="true" class="lk-dots"></div>
+<div class="lk-keys"></div>
+</div>
+<button class="lk-open nb nb-gold nb-lg" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 11h16v9H4zM12 11v9M4 11l2-4h12l2 4M12 7c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1"></path></svg><span class="tx" data-i18n="openGift">Mở quà</span></button>
+</section>
+<!-- 1. Lau ô kính đóng băng (js/nm/frost.js) -->
+<section class="notranslate" hidden="" id="frost" translate="no"></section>
+<!-- Dòng chữ nét dưới / trên hình hạt -->
+<div class="notranslate" hidden="" id="caption" translate="no"><p class="cp-t"></p><p class="cp-s"></p></div>
+<!-- 4. Quả cầu tuyết ký ức (js/nm/globe.js) -->
+<section class="notranslate" hidden="" id="globe" translate="no"></section>
+<!-- 5. Thiệp lời chúc (mưa tuyết lời chúc) -->
+<div class="notranslate" hidden="" id="wish" translate="no">
+<div class="ws-card"><i aria-hidden="true" class="ws-shadow"></i><p class="ws-kicker" data-i18n="wishKicker">Lời chúc theo bông tuyết</p><p class="ws-txt"></p><div aria-hidden="true" class="ws-orn"><i></i><b></b><i></i></div><p class="ws-from"></p></div>
+<p class="ws-close" data-i18n="wishClose">Chạm để đón lời chúc tiếp theo</p>
+</div>
+<!-- 6. Thư Giáng Sinh: phong bì 4 lớp cùng khung (tools/art/layers.py) — thân sau · nắp mở · lá thư · túi trước · nắp đóng · dấu niêm -->
+<section class="notranslate" hidden="" id="letter" translate="no">
+<div class="lt-stage">
+<div class="lt-env">
+<img alt="" class="lt-than" draggable="false" loading="lazy" src="./assets/letter/bao-than.webp"/>
+<div class="lt-flapo"><img alt="" draggable="false" loading="lazy" src="./assets/letter/bao-nap-mo.webp"/></div>
+<div class="lt-slot"><div class="lt-sheet"><img alt="" draggable="false" loading="lazy" src="./assets/letter/paper.webp"/></div></div>
+<img alt="" class="lt-tui" draggable="false" loading="lazy" src="./assets/letter/bao-tui.webp"/>
+<div class="lt-flap"><img alt="" draggable="false" loading="lazy" src="./assets/letter/bao-nap.webp"/></div>
+<button aria-label="Mở thư" class="lt-seal" data-i18n-aria="openLetter" type="button"><img alt="" class="s1" draggable="false" loading="lazy" src="./assets/letter/seal.webp"/><img alt="" class="s2" draggable="false" loading="lazy" src="./assets/letter/seal.webp"/></button>
+</div>
+</div>
+<div class="lt-read" hidden="">
+<div class="lt-paper"><div class="lt-txt"></div></div>
+</div>
+</section>
+<!-- 7. Đêm Thánh: phong cảnh Noel (trời trong suốt; trăng, xe tuần lộc, pháo hoa WebGL phía sau) + lời cuối -->
+<section class="notranslate" hidden="" id="finale" translate="no">
+<div class="fn-town"><img alt="" class="fn-img" draggable="false"/><div class="fn-flash"></div><div class="fn-person" hidden=""><i class="fn-shadow"></i><img alt="" draggable="false"/></div></div>
+<p class="fn-hint" data-i18n="fnHint">Chạm lên bầu trời để bắn pháo hoa</p>
+<div class="fn-end">
+<div class="en-card">
+<p class="en-year"></p>
+<p class="en-msg"></p>
+<p class="en-from"></p>
+</div>
+<div class="en-acts">
+<button class="en-replay nb nb-gold" data-i18n-title="replayTitle" title="Xem lại từ đầu" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"></path></svg><span class="tx" data-i18n="replay">Xem lại</span></button>
+<button class="en-scene nb" data-i18n-title="changeSceneTitle" hidden="" title="Đổi phong cảnh đêm Noel" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 18l5-6 4 4 3-3 6 5M3 5h18v14H3z"></path><circle cx="16" cy="8.5" r="1.6"></circle></svg><span class="tx" data-i18n="changeScene">Đổi cảnh</span></button>
+<button aria-pressed="false" class="en-hide nb" data-i18n-title="hideTextTitle" title="Ẩn lời chúc để ngắm bầu trời" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M2 12c1-2.5 5-7 10-7s9 4.5 10 7c-1 2.5-5 7-10 7S3 14.5 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><span class="tx" data-i18n="hideText">Ẩn chữ</span></button>
+</div>
+</div>
+<div class="fn-scenes" hidden=""><div class="fs-sheet"><p class="fs-title" data-i18n="scenesTitle">Chọn phong cảnh đêm Noel</p><div class="fs-list"></div><button class="fs-close nb nb-sm" data-i18n="close" type="button">Đóng</button></div></div>
+</section>
+<!-- Chuyển cảnh: màn tối mờ + cơn gió tuyết + loé sáng -->
+<div aria-hidden="true" id="veil"></div>
+<div id="flash"></div>
+<p class="notranslate" hidden="" id="hint" translate="no"></p>
+<!-- Nút đi tiếp: thẻ nhung xanh thông viền vàng, mũ tuyết trên đỉnh, nhành nhựa ruồi góc trái, ánh kim lướt qua; bấm → bụi tuyết bung ra.
+         Tự động phát bật → vòng tiến độ quanh mũi tên đếm ngược tới lúc tự bấm. Phím Enter / → cũng đi tiếp. -->
+<button class="nx-btn notranslate" hidden="" id="next" translate="no" type="button"><span aria-hidden="true" class="nx-snow"></span><span aria-hidden="true" class="nx-glow"></span><img alt="" class="nx-holly" draggable="false" onerror="this.remove()" src="./assets/xmas/holly.webp"/><span class="tx"></span><span aria-hidden="true" class="nx-go"><svg class="nx-ring" viewbox="0 0 40 40"><circle cx="20" cy="20" r="18"></circle></svg><svg class="nx-arrow" viewbox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span><span aria-hidden="true" class="nx-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+<!-- Góc phải trên: [tự động phát] [nhạc] [toàn màn hình] — js/nm/main.js setupTools() -->
+<div class="notranslate" id="tools" translate="no">
+<button aria-label="Bật tự động phát" aria-pressed="false" class="tb" hidden="" id="autoBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle class="at-ring" cx="12" cy="12" r="9.4"></circle><path class="at-play" d="M10 8.2v7.6l6.2-3.8z"></path></svg><span aria-hidden="true" class="tb-tip"></span></button>
+<button aria-label="Tắt nhạc" aria-pressed="true" class="tb" hidden="" id="musicBtn" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path class="mu-note" d="M9 17.5a2.6 2.6 0 1 1-2.6-2.6c.37 0 .72.07 1.05.21V5.7l9.9-2v10.8a2.6 2.6 0 1 1-1.55-2.38V7.2L9 8.6z"></path><path class="mu-w1" d="M19.6 8.6a4.6 4.6 0 0 1 0 6.8"></path><path class="mu-w2" d="M21.6 6.4a7.6 7.6 0 0 1 0 11.2"></path><path class="mu-off" d="M3.5 3.5l17 17"></path></svg></button>
+<button aria-label="Toàn màn hình" class="tb" hidden="" id="fsBtn" type="button"><svg aria-hidden="true" class="fs-on" viewbox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path></svg><svg aria-hidden="true" class="fs-off" viewbox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"></path></svg></button>
+</div>
+<script src="./js/idb-storage.js"></script>
+
+<script>// Static snapshot loader. Loads local config.json; no FestGift API call.
+window.APP_CONFIG_PROMISE = fetch('./config.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error('config.json unavailable'); return r.json(); }).then(j => { if (!j.success || !j.data || !j.data.settings) throw new Error('Invalid local config'); window.APP_CONFIG = j.data.settings; return window.APP_CONFIG; });
+</script><script defer="" src="./js/gs/main.js?v=20261221-2" type="module"></script><script defer="" src="./js/nm/main.js?v=20261221-2" type="module"></script>
+
+<style>
+        #previewModeWatermark { position: fixed; left: 50%; top: 50%; z-index: 99998; display: flex; flex-direction: column; align-items: center; gap: .35em;
+            transform: translate(-50%, -50%) rotate(-24deg); pointer-events: none; user-select: none; -webkit-user-select: none; white-space: nowrap;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-transform: uppercase; }
+        #previewModeWatermark .wm-main { font-size: clamp(64px, 19vw, 190px); font-weight: 200; line-height: .95; letter-spacing: .1em; padding-left: .1em; color: rgba(255, 214, 232, .13); }
+        #previewModeWatermark .wm-sub { font-size: clamp(14px, 4.2vw, 34px); font-weight: 300; letter-spacing: .42em; padding-left: .42em; color: rgba(255, 214, 232, .11); }
+    </style>
+
+</body>
+</html>
