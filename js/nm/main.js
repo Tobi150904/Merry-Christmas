@@ -5538,11 +5538,16 @@ function m1() {
       Ms["then"](N));
   }
 }
-var qe = null;
+var qe = null, giftMusicStopped = !0x1;
+window.__stopGiftMusic = function () {
+  giftMusicStopped = !0x0;
+  if (qe) { try { qe.pause(); } catch (_) {} try { qe.currentTime = 0x0; } catch (_) {} }
+};
 function g1() {
   let o = Ae("#musicBtn"),
     z = !0x0,
     U = !0x1;
+  giftMusicStopped = !0x1;
   (m1(),
     _t["music"] &&
       ((qe = new Audio(_t["music"])),
@@ -5550,19 +5555,20 @@ function g1() {
       (qe["preload"] = "auto"),
       (qe["volume"] = _t["volume"]),
       qe["addEventListener"]("ended", () => {
-        z && ((qe["currentTime"] = 0x0), qe["play"]()["catch"](() => {}));
+        !giftMusicStopped && z && ((qe["currentTime"] = 0x0), qe["play"]()["catch"](() => {}));
       }),
       document["addEventListener"]("room-opening", () => {
+        window.__stopGiftMusic();
         U = !0x0;
-        qe["pause"]();
-        qe["currentTime"] = 0x0;
       }),
       qe["addEventListener"]("pause", () => {
-        z &&
+        !giftMusicStopped &&
+          z &&
           U &&
           !document["hidden"] &&
           setTimeout(() => {
-            z &&
+            !giftMusicStopped &&
+              z &&
               qe["paused"] &&
               !document["hidden"] &&
               qe["play"]()["catch"](() => {});
@@ -5581,7 +5587,7 @@ function g1() {
         _r && _r["setMuted"](!z));
     },
     Y = () => {
-      (z && qe && ((U = !0x0), qe["play"]()["catch"](() => {})),
+      (!giftMusicStopped && z && qe && ((giftMusicStopped = !0x1), (U = !0x0), qe["play"]()["catch"](() => {})),
         re["resume"](),
         m());
     },
@@ -5601,7 +5607,7 @@ function g1() {
       qe &&
         (document["hidden"]
           ? qe["pause"]()
-          : z && U && qe["play"]()["catch"](() => {}));
+          : !giftMusicStopped && z && U && qe["play"]()["catch"](() => {}));
     }),
     m(),
     Ms["then"](m));

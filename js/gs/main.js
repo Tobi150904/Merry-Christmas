@@ -1697,7 +1697,7 @@ function Cg(
         !Vt &&
         !kE &&
         ((kT["autoRotate"] = !0x0), (kT["autoRotateSpeed"] = Math["sin"](F8 * 0.22) * 0.32)),
-        !kE && kJ === "ground" && kT["update"](F7));
+        !kE && (kJ === "ground" || document.documentElement.dataset.noelScene === "window") && kT["update"](F7));
     } else
       (G8["position"]["set"](
         rl["x"] + Math["sin"](F8 * 0.15) * 1.2,

@@ -14,18 +14,20 @@
     try{window.__gsbg?.resume?.();window.__gsbg?.setFieldVisible?.(true);window.__gsbg?.setSky?.("night");window.__gsbg?.overview?.({factor:1.14,ms:k.matches?0:900,orbit:true})}catch{}
     (async()=>{try{const d=await window.__noelWindowRainData?.();if(!active)return;await window.__gsbg?.loadRain?.({texts:d?.lines||[],photos:d?.photos||[],backdrop:"night",density:.6,textAlpha:.92,focusRadius:0})}catch{}})();
     document.documentElement.classList.add("noel-window-active");
+    document.documentElement.classList.remove("noel-window-closing");
+    T.classList.remove("winter-guide-flying-home");
+    T.style.left="50%"; T.style.top="68%";
     V.focus?.({preventScroll:!0});
   }
   function close(){
     if(!active)return;
     active=!1;
     document.documentElement.classList.remove("noel-window-active");
-    document.documentElement.classList.remove("noel-window-world");
     document.documentElement.classList.add("noel-window-closing");
     T.style.left="50%";
     T.style.top="55%";
     T.classList.add("winter-guide-flying-home");
-    try{window.__gsbg?.hideRain?.();window.__gsbg?.pause?.()}catch{}
+    // Giữ nền 3D và guide còn sống để chibi bay ngược về phòng trước khi đóng.
     setTimeout(()=>{
       document.documentElement.classList.remove("noel-window-closing");
       T.classList.remove("winter-guide-flying-home");

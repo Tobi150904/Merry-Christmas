@@ -120,6 +120,8 @@
   async function goHome() {
     if (state.transitioning || state.scene !== scenes.gift) return;
     state.transitioning = true;
+    // Dừng tuyệt đối nhạc màn quà trước khi bắt đầu bay vào căn phòng.
+    try { window.__stopGiftMusic?.(); } catch (_) {}
     const root = document.documentElement;
     root.classList.add('noel-home-loading');
     await Promise.race([preloadRoom(), wait(6000)]);
@@ -184,8 +186,5 @@
     state.roomEntered = true;
     clearTimeout(enterFallbackTimer);
     roomEntry.hidden = true;
-  });
-  document.addEventListener('click', e => {
-    if (e.target.closest?.('.winter-return')) closeWindow();
   });
 })();
