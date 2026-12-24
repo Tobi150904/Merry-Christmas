@@ -1831,6 +1831,15 @@ function Cg(
       pause() { F1 = !0x1; kW && cancelAnimationFrame(kW), kW = 0x0; },
       resume() { if (!document["hidden"]) { F1 = !0x0; F4["getDelta"](); kW || (kW = requestAnimationFrame(F6)); } },
       // Dolly-out nhe quanh cay thong de nhin tong quan, roi xoay cham quanh cay.
+      // Explicit window-world orbit control. The window scene owns this state so
+      // the snowy 3D world keeps rotating until the user returns to the room.
+      setOrbit({ enabled = !0x0, speed = -0.18 } = {}) {
+        kT.enabled = !!enabled;
+        kT.autoRotate = !!enabled;
+        kT.autoRotateSpeed = speed;
+        if (enabled) kI = performance["now"]();
+        kT.update();
+      },
       overview({ factor = 1.16, ms = 2600, orbit = !0x0 } = {}) {
         return new Promise(resolve => {
           let center = new A(0x0, 6.5, 0x0), height = 0xd;

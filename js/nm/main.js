@@ -5552,6 +5552,11 @@ function g1() {
       qe["addEventListener"]("ended", () => {
         z && ((qe["currentTime"] = 0x0), qe["play"]()["catch"](() => {}));
       }),
+      document["addEventListener"]("room-opening", () => {
+        U = !0x0;
+        qe["pause"]();
+        qe["currentTime"] = 0x0;
+      }),
       qe["addEventListener"]("pause", () => {
         z &&
           U &&

@@ -158,13 +158,20 @@
     try {
       window.__gsbg?.resume?.();
       window.__gsbg?.setFieldVisible?.(true);
-      window.__gsbg?.overview?.({ factor: 1.14, ms: 900, orbit: true });
+      const orbit = window.__gsbg?.overview?.({ factor: 1.14, ms: 900, orbit: true });
+      Promise.resolve(orbit).then(() => {
+        if (state.scene === scenes.window) window.__gsbg?.setOrbit?.({ enabled: true, speed: -0.18 });
+      }).catch(() => {});
     } catch (_) {}
   }
 
   function closeWindow() {
     state.windowOpen = false;
-    try { window.__gsbg?.hideRain?.(); window.__gsbg?.pause?.(); } catch (_) {}
+    try {
+      window.__gsbg?.setOrbit?.({ enabled: false });
+      window.__gsbg?.hideRain?.();
+      window.__gsbg?.pause?.();
+    } catch (_) {}
     try { if (windowDialog?.open) windowDialog.close(); } catch (_) {}
     setScene(scenes.room);
   }
