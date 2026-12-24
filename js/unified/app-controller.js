@@ -34,14 +34,16 @@
 
   function setWorldCanvas(active) {
     document.documentElement.classList.toggle('noel-window-world', active);
-    for (const canvas of [snow, webgl]) {
-      if (!canvas) continue;
-      canvas.style.pointerEvents = active ? 'auto' : '';
-      canvas.setAttribute('aria-hidden', active ? 'false' : 'true');
+    // Only the 3D world canvas (#snow) owns the orbit controls. #webglCanvas is stacked on top of
+    // it, so it must let drags through or the tree/snow/rain world can never be rotated.
+    if (snow) {
+      snow.style.pointerEvents = active ? 'auto' : '';
+      snow.setAttribute('aria-hidden', active ? 'false' : 'true');
     }
+    if (webgl) webgl.style.pointerEvents = active ? 'none' : '';
   }
 
-  function setScene(scene) {
+  function setScene(scene, { fromWindow = false } = {}) {
     state.scene = scene;
     state.windowOpen = scene === scenes.window;
     document.documentElement.dataset.noelScene = scene;
@@ -49,7 +51,8 @@
     setWorldCanvas(scene === scenes.window);
 
     if (scene === scenes.room) {
-      roomEntry.hidden = false;
+      // Coming back from the window keeps the chibi inside the room (no door screen again).
+      roomEntry.hidden = fromWindow ? state.roomEntered : false;
       room.hidden = false;
       room.inert = false;
       // Arrive in front of the door and wait: the chibi only goes inside when the user opens the door.
@@ -160,11 +163,15 @@
     try {
       window.__gsbg?.resume?.();
       window.__gsbg?.setFieldVisible?.(true);
-      const orbit = window.__gsbg?.overview?.({ factor: 1.14, ms: 900, orbit: true });
-      Promise.resolve(orbit).then(() => {
-        if (state.scene === scenes.window) window.__gsbg?.setOrbit?.({ enabled: true, speed: -0.18 });
-      }).catch(() => {});
+      // The camera already flew to the tree overview during the window zoom; enable drag + auto-rotate.
+      window.__gsbg?.setOrbit?.({ enabled: true, speed: -0.18 });
     } catch (_) {}
+  }
+
+  // Back to the room but keep rendering: the window zoom-out still shows the 3D world.
+  function leaveWindow() {
+    try { window.__gsbg?.setOrbit?.({ enabled: false }); } catch (_) {}
+    if (state.scene === scenes.window) setScene(scenes.room, { fromWindow: true });
   }
 
   function closeWindow() {
@@ -175,10 +182,10 @@
       window.__gsbg?.pause?.();
     } catch (_) {}
     try { if (windowDialog?.open) windowDialog.close(); } catch (_) {}
-    setScene(scenes.room);
+    if (state.scene !== scenes.room) setScene(scenes.room, { fromWindow: true });
   }
 
-  window.__noelApp = { state, scenes, go: setScene, goHome, openWindow, closeWindow };
+  window.__noelApp = { state, scenes, go: setScene, goHome, openWindow, leaveWindow, closeWindow };
   // Only one chibi may be on screen: the room's avatar stays hidden until the outdoor guide crosses the threshold.
   room?.addEventListener('room-threshold', () => document.documentElement.classList.add('noel-avatar-live'));
   room?.addEventListener('room-entered', () => {

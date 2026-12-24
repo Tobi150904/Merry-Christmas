@@ -1493,7 +1493,7 @@ function Cg(
     if (
       ((kw = null),
       !kZ ||
-        kJ !== "ground" ||
+        (kJ !== "ground" && document.documentElement.dataset.noelScene !== "window") ||
         F7["isPrimary"] === !0x1 ||
         F7["button"] !== 0x0)
     )
@@ -1516,7 +1516,7 @@ function Cg(
         ((kw = null),
         !F8 ||
           F7["pointerId"] !== F8["id"] ||
-          kJ !== "ground" ||
+          (kJ !== "ground" && document.documentElement.dataset.noelScene !== "window") ||
           Math["hypot"](F7["clientX"] - F8["x"], F7["clientY"] - F8["y"]) > 0x8)
       )
         return;
@@ -1532,7 +1532,7 @@ function Cg(
         Math["hypot"](F7["clientX"] - kw["x"], F7["clientY"] - kw["y"]) > 0x8 &&
         (kw = null),
         !(F7["pointerType"] !== "mouse" || !kZ) &&
-          (j["style"]["cursor"] = kJ === "ground" && kK(F7) ? "pointer" : ""));
+          (j["style"]["cursor"] = (kJ === "ground" || document.documentElement.dataset.noelScene === "window") && kK(F7) ? "pointer" : ""));
     }));
   function kq() {
     let F7 = j["clientWidth"] || innerWidth,

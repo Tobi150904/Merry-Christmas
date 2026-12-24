@@ -4904,7 +4904,7 @@ function r1(z) {
       ? (Array["isArray"](z["lanternWishes"]) ? z["lanternWishes"] : [])
           ["map"]((N) => ({
             name: k(U(N && N["name"], 0x1e)),
-            text: k(U(N && N["text"], 0xf0)),
+            text: k(U(N && N["text"], 0x5dc)),
           }))
           ["filter"]((N) => N["text"])
           ["slice"](0x0, 0x14)
@@ -6531,7 +6531,7 @@ async function C1() {
     setTimeout(() => {
       z["read"] || tn(Gt("tapOrn"));
     }, 0x708));
-  let m = Math["min"](0x3, o["length"]),
+  let m = o["length"],
     Y = performance["now"]();
   (await new Promise((E) => {
     z["onRead"] = (G) => {
@@ -6544,10 +6544,8 @@ async function C1() {
           return;
         }
         let G = performance["now"]() - Y;
-        if (
-          !U["classList"]["contains"]("on") &&
-          ((z["read"] >= 0x1 && G > 0x6590) || G > 0xa410)
-        ) {
+        // Keep the scene alive until every wish has been opened; only bail out if nobody interacts at all.
+        if (!U["classList"]["contains"]("on") && z["read"] === 0x0 && G > 0x2bf20) {
           (clearInterval(l), E());
           return;
         }

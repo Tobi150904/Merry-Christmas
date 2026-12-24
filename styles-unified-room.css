@@ -3,6 +3,9 @@
 
 /* Unified scene bridge: room/window share the gift world renderer. */
 html.noel-window-world #snow,html.noel-window-world #webglCanvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:20!important;pointer-events:auto!important;display:block!important}
+/* #webglCanvas sits above #snow; let drags reach the orbit controls on #snow. */
+html.noel-window-world #webglCanvas{pointer-events:none!important}
+
 html.noel-window-world #snow{touch-action:none!important}
 html.noel-window-world #unified-room-layer{z-index:40!important;background:transparent!important;pointer-events:none!important}
 html.noel-window-world #unified-room-layer .room-shell{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
@@ -37,35 +40,14 @@ html:not(.noel-avatar-live) #unified-room-layer #avatar,html:not(.noel-avatar-li
 /* Window opens to the snowy 3D world; drag/touch gestures remain available on the canvas. */
 html.noel-window-world #winter-window{touch-action:none}
 html.noel-window-world #winter-window .winter-return{display:block!important;pointer-events:auto!important}
-html.noel-window-closing #winter-window .winter-opening{display:block!important;clip-path:none!important;pointer-events:none!important}
-html.noel-window-closing #winter-window .winter-guide{display:block!important;left:50%;top:55%;opacity:1;animation:winter-guide-return-home .85s cubic-bezier(.2,.75,.25,1) forwards}
-html.noel-window-closing #winter-window .winter-return{pointer-events:none!important;opacity:0;transition:opacity .2s ease}
-@keyframes winter-guide-return-home{0%{transform:translate(-50%,-80%) scale(1);opacity:1}65%{transform:translate(-50%,-90%) scale(.72) rotate(-8deg);opacity:1}100%{transform:translate(-170%,-260%) scale(.18) rotate(-14deg);opacity:0}}
 
 
 
-/* Noel window interaction fix: the courier flies through the opening and returns before close. */
-html.noel-window-world #unified-room-layer #winter-window .winter-guide,
-html.noel-window-closing #unified-room-layer #winter-window .winter-guide {
-  display:block!important; z-index:4!important; pointer-events:none!important;
-  width:clamp(70px,18vw,150px); opacity:0;
-  will-change:transform,opacity;
-}
-html.noel-window-world #unified-room-layer #winter-window .winter-guide {
-  animation:winter-courier-away .95s cubic-bezier(.2,.75,.25,1) .12s both;
-}
-html.noel-window-closing #unified-room-layer #winter-window .winter-guide {
-  animation:winter-courier-home .82s cubic-bezier(.55,.05,.35,1) both;
-}
-@keyframes winter-courier-away {
-  0% { opacity:0; transform:translate(-50%,30%) scale(.48) rotate(-8deg); }
-  16% { opacity:1; }
-  72% { opacity:1; }
-  100% { opacity:1; transform:translate(-50%,-190%) scale(1.05) rotate(5deg); }
-}
-@keyframes winter-courier-home {
-  0% { opacity:1; transform:translate(-50%,-190%) scale(1.05) rotate(5deg); }
-  72% { opacity:1; }
-  100% { opacity:0; transform:translate(-50%,30%) scale(.48) rotate(-8deg); }
-}
-html.noel-window-world #unified-room-layer #winter-window .winter-return { z-index:6!important; }
+
+/* Window world: let drags reach the 3D canvas so the snowy tree scene can be rotated. */
+html.noel-window-world #unified-room-layer #winter-window,html.noel-window-world #winter-window{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;pointer-events:none!important;background:transparent!important}
+html.noel-window-world #winter-window .winter-return{pointer-events:auto!important;cursor:pointer}
+html.noel-window-world #winter-window .winter-opening,html.noel-window-world #winter-window .winter-guide{display:none!important}
+
+/* During the open/close zoom the live 3D canvas is shown through the window aperture. */
+#unified-room-layer #winter-window .winter-view>#snow{position:absolute!important;inset:auto!important;left:50%!important;top:50%!important;width:100vw!important;height:100vh!important;transform:translate(-50%,-50%);z-index:0!important;display:block!important;pointer-events:none!important}
