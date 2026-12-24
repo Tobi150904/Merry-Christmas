@@ -1,10 +1,10 @@
-# Noel Khoa & Linh — luồng trải nghiệm
+# Noel của Mai — luồng trải nghiệm
 
 ## Luồng chính
 
 1. Hanoi: khóa mật mã → lau sương → cây thông → Santa 3D thả hộp quà → quả cầu ký ức → lời chúc mọi người (không có màn thư riêng) → Đêm Thánh.
-2. Cuối Đêm Thánh: lời dẫn “Mình về nhà nhé” và “Linh”, máy quay morph/tiến gần ngôi nhà đang có trong cùng nền 3D, tối màn hình, rồi chuyển sang House.
-3. House: “Mở cửa cùng chibi” → gác mái → các điểm tương tác tĩnh (quả cầu, máy cassette, phim, thư và cửa sổ theo dữ liệu đã đóng gói). Cửa sổ morph từ ô kính sang finale Hanoi thật; ảnh và lời chúc Khoa/Linh rơi trên cảnh, nút “Về phòng” trở về gác mái.
+2. Cuối Đêm Thánh: lời dẫn “Mình về nhà nhé” và “Mai”, máy quay morph/tiến gần ngôi nhà đang có trong cùng nền 3D, tối màn hình, rồi chuyển sang House.
+3. House: “Mở cửa cùng chibi” → gác mái → các điểm tương tác tĩnh (quả cầu, máy cassette, phim, thư và cửa sổ theo dữ liệu đã đóng gói). Cửa sổ morph từ ô kính sang finale Hanoi thật; ảnh và lời chúc dành cho Mai rơi trên cảnh, nút “Về phòng” trở về gác mái.
 
 ## Các thay đổi đã áp dụng
 
@@ -20,4 +20,4 @@ Demo người dùng cung cấp: <https://x.festgift.top/demo?id=54ec6f7c-0b5c-4d
 
 ## Chạy thử
 
-Giải nén và phục vụ thư mục bằng web server tĩnh (không mở trực tiếp bằng `file://` vì app tải `config.json` và dữ liệu House bằng fetch). Mở `index.html`; finale bên cửa sổ House dùng cùng origin. Tên cá nhân hóa được giữ là Khoa và Linh.
+Giải nén và phục vụ thư mục bằng web server tĩnh (không mở trực tiếp bằng `file://` vì app tải `config.json` và dữ liệu House bằng fetch). Mở `index.html`; finale bên cửa sổ House dùng cùng origin. Tên người nhận được đổi thành Mai và tên người gửi đã được xóa.

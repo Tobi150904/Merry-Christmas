@@ -1,0 +1,71 @@
+{
+  "success": true,
+  "data": {
+    "websiteId": "bbccaf94e0200a46",
+    "productType": "noelroom",
+    "configVersion": 1,
+    "sceneVersion": "attic-1",
+    "expiresAt": "2027-01-16T10:41:27.275Z",
+    "createdAt": "2026-12-17T10:41:26.284Z",
+    "showWatermark": false,
+    "wallLines": [
+      "",
+      "Mai"
+    ],
+    "treePhotos": [
+      "./uploads/nqc/tree-01.webp",
+      "./uploads/nqc/tree-02.webp",
+      "./uploads/nqc/tree-03.webp",
+      "./uploads/nqc/tree-04.webp",
+      "./uploads/nqc/tree-05.webp",
+      "./uploads/nqc/tree-06.webp",
+      "./uploads/nqc/tree-07.webp",
+      "./uploads/nqc/tree-08.webp",
+      "./uploads/nqc/tree-09.webp",
+      "./uploads/nqc/tree-10.webp",
+      "./uploads/nqc/tree-11.webp",
+      "./uploads/nqc/tree-12.webp",
+      "./uploads/nqc/tree-13.webp",
+      "./uploads/nqc/tree-14.jpg"
+    ],
+    "globePhoto": "./uploads/img-mxrfikhj-fefa76d2.webp",
+    "globeChibi": "./uploads/img-mxrfilk8-d65a0f1f.jpg",
+    "windowWishes": [
+      "Giáng sinh an lành",
+      "Giáng sinh vui vẻ",
+      "yêu em",
+      "Merry christmas"
+    ],
+    "windowPhotos": [
+      "./uploads/nqc/window-01.webp",
+      "./uploads/nqc/window-02.webp",
+      "./uploads/nqc/window-03.webp",
+      "./uploads/nqc/window-04.webp",
+      "./uploads/nqc/window-05.webp",
+      "./uploads/nqc/window-06.webp",
+      "./uploads/nqc/window-07.webp",
+      "./uploads/nqc/window-08.webp",
+      "./uploads/nqc/window-09.webp",
+      "./uploads/nqc/window-10.webp",
+      "./uploads/nqc/window-11.webp",
+      "./uploads/nqc/window-12.webp",
+      "./uploads/nqc/window-13.webp",
+      "./uploads/nqc/window-14.jpg",
+      "./uploads/nqc/window-15.jpg",
+      "./uploads/nqc/window-16.jpg",
+      "./uploads/nqc/window-17.jpg",
+      "./uploads/nqc/window-18.jpg",
+      "./uploads/nqc/window-19.jpg",
+      "./uploads/nqc/window-20.jpeg",
+      "./uploads/nqc/window-21.jpg",
+      "./uploads/nqc/window-22.jpg"
+    ],
+    "letterGreeting": "Gửi Mai!",
+    "letterBody": "Giáng sinh vui vẻ nhé! 🎄❤️\n\nMong rằng mùa Giáng sinh năm nay sẽ mang đến cho cậu thật nhiều niềm vui, những điều dễ thương và những khoảnh khắc thật ấm áp. Mong những chuyện không vui hay những mệt mỏi mà cậu đã trải qua trong thời gian vừa rồi sẽ dần ở lại phía sau, những điều khiến cậu phải bận lòng cũng sẽ có một kết thúc thật nhẹ nhàng.\n\nTớ mong cậu sẽ luôn có đủ sức khỏe và thật nhiều niềm vui để làm những điều mình yêu thích. Có thể đôi lúc công việc và cuộc sống sẽ khiến cậu bận rộn, mệt mỏi, nhưng cậu đừng vì thế mà quên mất bản thân mình, nhớ ăn uống đầy đủ, nghỉ ngơi khi cảm thấy mệt, đừng cố gắng quá sức và cũng đừng để bản thân phải chịu những ốm đau hay tổn thương không đáng có. Dạo này Hà Nội lạnh rồi, nhớ giữ ấm mỗi khi ra ngoài nhé. Những hôm đi làm về muộn, mong cậu luôn có thể trở về nhà thật an toàn.\n\nTớ không mong điều gì quá lớn lao, chỉ mong những ngày tháng phía trước của cậu sẽ có nhiều niềm vui hơn những nỗi buồn, có những người thật lòng yêu thương và trân trọng cậu, có những ngày bình yên để tận hưởng cuộc sống và những khoảnh khắc khiến cậu cảm thấy mọi cố gắng của mình đều thật xứng đáng. Mong cậu luôn vui vẻ, được làm những điều mình thích và có thật nhiều điều tốt đẹp chờ đón phía trước.\n\nChúc cậu một mùa Giáng sinh thật an lành, ấm áp và hạnh phúc! 🎁✨",
+    "letterSignature": "",
+    "cinemaSampleId": "ngu-ngon-v1",
+    "voiceSampleId": "em-nho-anh-qua-v1",
+    "character": "deer",
+    "bgMusic": "./media/music/background.mp3"
+  }
+}

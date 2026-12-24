@@ -5,12 +5,10 @@
   const roomEntry = document.getElementById('room-entry');
   const room = document.getElementById('room');
   const roomEnter = document.getElementById('enter-room');
-  const finale = document.getElementById('finale');
-  const homeButton = document.getElementById('unified-go-home');
   const windowDialog = document.getElementById('winter-window');
   const snow = document.getElementById('snow');
   const webgl = document.getElementById('webglCanvas');
-  if (!layer || !roomEntry || !room || !homeButton) return;
+  if (!layer || !roomEntry || !room) return;
 
   const state = {
     scene: 'gift',
@@ -20,7 +18,7 @@
     transitioning: false,
     windowReady: false,
   };
-  const scenes = Object.freeze({ gift: 'gift', finale: 'finale', room: 'room', window: 'window' });
+  const scenes = Object.freeze({ gift: 'gift', room: 'room', window: 'window' });
   let enterTimer = 0;
   let enterFallbackTimer = 0;
 
@@ -31,6 +29,7 @@
     room.hidden = false;
     room.inert = false;
     room.dispatchEvent(new Event('room-entered'));
+    window.dispatchEvent(new Event('resize'));
   }
 
   function setWorldCanvas(active) {
@@ -53,19 +52,14 @@
       roomEntry.hidden = false;
       room.hidden = false;
       room.inert = false;
-      if (!state.roomEntered) {
-        clearTimeout(enterTimer);
-        clearTimeout(enterFallbackTimer);
-        enterTimer = setTimeout(() => {
-          if (!state.roomEntered && roomEnter && !roomEnter.disabled) {
-            roomEnter.click();
-            enterFallbackTimer = setTimeout(() => {
-              if (!state.roomEntered && !roomEntry.hidden) finishRoomEntry();
-            }, 6500);
-          }
-        }, 900);
-      }
-      room.dispatchEvent(new Event('room-opening'));
+      // Arrive in front of the door and wait: the chibi only goes inside when the user opens the door.
+      clearTimeout(enterTimer);
+      clearTimeout(enterFallbackTimer);
+      // The room measures its layout while the layer is still hidden (0x0); re-measure once it is visible.
+      requestAnimationFrame(() => {
+        window.dispatchEvent(new Event('resize'));
+        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+      });
     }
     if (scene === scenes.window) {
       roomEntry.hidden = true;
@@ -76,26 +70,86 @@
     window.dispatchEvent(new CustomEvent('noel:scene-changed', { detail: { scene } }));
   }
 
-  async function goHome() {
-    if (state.transitioning) return;
-    state.transitioning = true;
-    homeButton.disabled = true;
-    homeButton.classList.remove('on');
-    document.documentElement.classList.add('noel-home-transition');
-    try {
-      window.__gsbg?.resume?.();
-      await window.__gsbg?.approachHome?.({ ms: 2400 });
-    } catch (_) {}
-    setScene(scenes.room);
-    setTimeout(() => document.documentElement.classList.remove('noel-home-transition'), 80);
-    state.transitioning = false;
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const APPROACH_MS = 3000;
+  const CROSSFADE_AT = 0.72;
+
+  const isLandscape = matchMedia('(min-width:780px) and (min-aspect-ratio:1/1), (orientation:landscape) and (max-height:540px)').matches;
+  // CSS background images of the hidden layer are never fetched until it is shown, so list them here.
+  const CSS_ART = [
+    'nha-tuyet-canh-cua', 'nha-tuyet-ben-ngoai', 'bau-troi-dem', 'gac-mai-san-go', 'gac-mai-noel-doc',
+    'cay-thong-gac-mai', 'ban-trai-tim', 'cassette-do', 'giay-thu-buu-dien',
+  ].map(name => `./lop-phong/${name}.webp`);
+  const COURIER_ART = ['away', 'back', 'push', 'front', 'side', 'angle', 'hug', 'offer', 'return']
+    .map(name => `./lop-phong/courier/${name}.webp`);
+
+  const decoded = new Map();
+  function decodeImage(src) {
+    const key = new URL(src, document.baseURI).href;
+    if (decoded.has(key)) return decoded.get(key);
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = key;
+    const job = (img.decode ? img.decode() : new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; }))
+      .catch(() => {});
+    decoded.set(key, job);
+    return job;
   }
 
-  function revealHomeAction() {
-    if (!finale || finale.hidden) return;
-    homeButton.hidden = false;
-    homeButton.classList.add('on');
-    document.documentElement.dataset.noelScene = scenes.finale;
+  let roomPreload = null;
+  // Fetch and decode every picture the house/door/room needs, off the main paint path.
+  function preloadRoom() {
+    if (roomPreload) return roomPreload;
+    const urls = new Set([...CSS_ART, ...COURIER_ART]);
+    for (const img of layer.querySelectorAll('img')) {
+      img.loading = 'eager';
+      const src = img.currentSrc || img.src;
+      if (src) urls.add(src);
+    }
+    const hero = [...urls].filter(u => /nha-tuyet|gac-mai|bau-troi/.test(u));
+    const rest = [...urls].filter(u => !hero.includes(u));
+    roomPreload = Promise.all(hero.map(decodeImage)).then(() => { Promise.all(rest.map(decodeImage)); });
+    return roomPreload;
+  }
+  const kickPreload = () => (window.requestIdleCallback || (fn => setTimeout(fn, 400)))(preloadRoom, { timeout: 2500 });
+  if (document.readyState === 'complete') kickPreload();
+  else window.addEventListener('load', kickPreload, { once: true });
+
+  // "Về nhà": camera 3D bay tới ngôi nhà trong nền; khi đã gần cửa, ảnh ngôi nhà tuyết hoà dần
+  // lên trên cùng khung hình rồi chibi mở cửa. Một luồng liền mạch, không đổi trang.
+  async function goHome() {
+    if (state.transitioning || state.scene !== scenes.gift) return;
+    state.transitioning = true;
+    const root = document.documentElement;
+    root.classList.add('noel-home-loading');
+    await Promise.race([preloadRoom(), wait(6000)]);
+    root.classList.remove('noel-home-loading');
+    root.classList.add('noel-home-transition', 'noel-home-morph');
+    window.__gsbg?.resume?.();
+    const approach = Promise.resolve(window.__gsbg?.approachHome?.({ ms: APPROACH_MS })).catch(() => {});
+    await wait(APPROACH_MS * CROSSFADE_AT);
+    const doorControls = [roomEnter, document.getElementById('door-handle')].filter(Boolean);
+    for (const el of doorControls) el.disabled = true;
+    try {
+      setScene(scenes.room);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      // The layer is now laid out (still transparent), so <picture> has chosen its source: decode exactly what will paint.
+      const doorArt = [...roomEntry.querySelectorAll('img:not([hidden])')];
+      await Promise.race([
+        Promise.allSettled(doorArt.map(img => img.decode ? img.decode() : Promise.resolve())),
+        wait(5000),
+      ]);
+      root.classList.add('noel-home-in');
+      root.classList.remove('noel-home-transition');
+      // Never let a slow or stalled 3D camera keep the door locked.
+      await Promise.all([Promise.race([approach, wait(2500)]), wait(1500)]);
+    } finally {
+      root.classList.remove('noel-home-morph', 'noel-home-in', 'noel-home-transition');
+      try { window.__gsbg?.pause?.(); } catch (_) {}
+      for (const el of doorControls) el.disabled = false;
+      state.transitioning = false;
+      roomEnter?.focus({ preventScroll: true });
+    }
   }
 
   function openWindow() {
@@ -116,11 +170,10 @@
   }
 
   window.__noelApp = { state, scenes, go: setScene, goHome, openWindow, closeWindow };
-  homeButton.addEventListener('click', goHome);
-  window.addEventListener('noel:finale-complete', () => {
-    if (finale && !finale.hidden && finale.classList.contains('finale-complete') && state.scene === scenes.gift) revealHomeAction();
-  });
+  // Only one chibi may be on screen: the room's avatar stays hidden until the outdoor guide crosses the threshold.
+  room?.addEventListener('room-threshold', () => document.documentElement.classList.add('noel-avatar-live'));
   room?.addEventListener('room-entered', () => {
+    document.documentElement.classList.add('noel-avatar-live');
     state.roomEntered = true;
     clearTimeout(enterFallbackTimer);
     roomEntry.hidden = true;
@@ -128,7 +181,4 @@
   document.addEventListener('click', e => {
     if (e.target.closest?.('.winter-return')) closeWindow();
   });
-  new MutationObserver(() => {
-    if (finale && !finale.hidden && finale.classList.contains('finale-complete') && state.scene === scenes.gift) revealHomeAction();
-  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
 })();

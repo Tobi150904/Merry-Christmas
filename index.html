@@ -113,8 +113,6 @@ html,body{background:#05070f}
 #veil.home-dark{background:#020308!important;opacity:1!important}
 @media(prefers-reduced-motion:reduce){#webglCanvas{transition-duration:1s!important}}
 /* Preserve the full snowy photo while alpha transparency lets the 3D sky show through. */
-#finale .fn-town,#finale.town-narrow .fn-town,#finale.town-topcut .fn-town,#finale.town-narrow.town-topcut .fn-town{inset:0!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;margin:0!important;background:transparent!important;-webkit-mask:none!important;mask:none!important}
-#finale .fn-img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
 </style><script>
 (()=>{const q=new URLSearchParams(location.search),d=document.documentElement;window.noelWinReady=s=>{try{if(parent!==window)parent.postMessage({type:"noel-window",state:s},location.origin||"*")}catch(e){}};if(q.get("act")==="3")d.classList.add("win");if(q.get("bg")==="house"){d.classList.add("house-window-bg");let sent=false;const ready=()=>{if(sent)return;const c=document.getElementById("webglCanvas"),s=document.getElementById("snow"),f=document.getElementById("finale"),i=f&&f.querySelector(".fn-img");if(d.classList.contains("ready")&&c&&c.width>0&&s&&s.width>0){sent=true;window.noelWinReady("ready");return}setTimeout(ready,100)};ready()}window.addEventListener("message",e=>{if(e.source!==parent||!e.data||e.data.type!=="noel-window-ctl")return;const sl=!!e.data.sleep;try{window.__gsbg&&(sl?window.__gsbg.pause&&window.__gsbg.pause():window.__gsbg.resume&&window.__gsbg.resume())}catch(err){}try{!document.documentElement.classList.contains("house-window-bg")&&window.__noelPauseAt&&window.__noelPauseAt(sl)}catch(err){}})})();
 </script>
@@ -122,15 +120,7 @@ html,body{background:#05070f}
 html.win,html.win body{background:#040814}
 html.win #tools,html.win #caption,html.win #hint,html.win #next,html.win #decor,html.win #snow,html.win #autoBtn,html.win #musicBtn,html.win #fsBtn{display:none!important}
 html.win #webglCanvas{position:fixed;inset:0;width:100%;height:100%}
-html.house-window-bg #finale,html.win-window #finale{display:none!important}
 html.house-window-bg #snow{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;touch-action:none!important}
-</style>
-<style id="unified-finale-layer-fix">
-#webglCanvas{z-index:13!important}
-#finale .fn-img{filter:brightness(.72) saturate(.78) contrast(1.08)!important}
-#finale .fn-town:after{content:"";z-index:2;pointer-events:none;position:absolute;inset:0;background:radial-gradient(ellipse 48% 72% at 50% 48%,transparent 0%,transparent 42%,rgba(1,4,12,.25) 68%,rgba(1,3,10,.72) 100%)}
-#finale .fn-flash{z-index:3}
-#unified-go-home{z-index:120!important}
 </style>
 </head>
 <body>
@@ -386,7 +376,7 @@ html.house-window-bg #snow{display:block!important;position:fixed!important;inse
 <p data-t="nx_globe">Xem quả cầu ký ức</p>
 <p data-t="nx_ornaments">Đón mưa tuyết lời chúc</p>
 <p data-t="nx_letter">Mở thư Giáng Sinh</p>
-<p data-t="nx_finale">Ngắm đêm Thánh</p>
+<p data-t="nx_finale">Về nhà</p>
 <p data-t="nx_more">Tiếp tục</p>
 <p data-t="frostHint">Lấy ngón tay lau lớp sương trên ô kính</p>
 <p data-t="frostSub">Đêm nay tuyết rơi thật đẹp…</p>
@@ -465,18 +455,12 @@ html.house-window-bg #snow{display:block!important;position:fixed!important;inse
 <div class="lt-paper"><div class="lt-txt"></div></div>
 </div>
 </section>
-<!-- 7. Đêm Thánh: phong cảnh Noel (trời trong suốt; trăng, xe tuần lộc, pháo hoa WebGL phía sau) + lời cuối -->
-<section class="notranslate" hidden="" id="finale" translate="no">
-<div class="fn-town"><img class="fn-img" alt="Nhà thờ Lớn Hà Nội về đêm" draggable="false"/><div class="fn-flash"></div><div class="fn-person" hidden=""><i class="fn-shadow"></i><img alt="" draggable="false"/></div></div>
-<p class="fn-hint" data-i18n="fnHint">Chạm lên bầu trời để bắn pháo hoa</p>
-</section>
 <!-- Chuyển cảnh: màn tối mờ + cơn gió tuyết + loé sáng -->
 <div aria-hidden="true" id="veil"></div>
 <div id="flash"></div>
 <p class="notranslate" hidden="" id="hint" translate="no"></p>
 <!-- Nút đi tiếp: thẻ nhung xanh thông viền vàng, mũ tuyết trên đỉnh, nhành nhựa ruồi góc trái, ánh kim lướt qua; bấm → bụi tuyết bung ra.
          Tự động phát bật → vòng tiến độ quanh mũi tên đếm ngược tới lúc tự bấm. Phím Enter / → cũng đi tiếp. -->
-<button id="unified-go-home" class="nx-btn notranslate" hidden type="button" aria-label="Về nhà"><span class="tx">Về nhà</span><span aria-hidden="true" class="nx-go">→</span></button>
 <button class="nx-btn notranslate" hidden="" id="next" translate="no" type="button"><span aria-hidden="true" class="nx-snow"></span><span aria-hidden="true" class="nx-glow"></span><img alt="" class="nx-holly" draggable="false" onerror="this.remove()" src="./assets/xmas/holly.webp"/><span class="tx"></span><span aria-hidden="true" class="nx-go"><svg class="nx-ring" viewbox="0 0 40 40"><circle cx="20" cy="20" r="18"></circle></svg><svg class="nx-arrow" viewbox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span><span aria-hidden="true" class="nx-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
 <!-- Góc phải trên: [tự động phát] [nhạc] [toàn màn hình] — js/nm/main.js setupTools() -->
 <div class="notranslate" id="tools" translate="no">
@@ -496,25 +480,25 @@ html.house-window-bg #snow{display:block!important;position:fixed!important;inse
       <button class="door-frame" id="door-handle" type="button" aria-label="Đẩy cánh cửa đỏ để vào nhà">
         <span class="door-leaf">
           <picture aria-hidden="true">
-            <source media="(min-width:780px) and (min-aspect-ratio:1/1), (orientation:landscape) and (max-height:540px)" srcset="./house/lop-phong/nha-tuyet-canh-cua.webp">
-            <img src="./house/lop-phong/nha-tuyet-canh-cua-doc.webp" alt="" fetchpriority="high">
+            <source media="(min-width:780px) and (min-aspect-ratio:1/1), (orientation:landscape) and (max-height:540px)" srcset="./lop-phong/nha-tuyet-canh-cua.webp">
+            <img src="./lop-phong/nha-tuyet-canh-cua-doc.webp" alt="" fetchpriority="high">
           </picture>
           <i class="door-contact" aria-hidden="true"></i>
           <i class="door-contact" aria-hidden="true"></i>
         </span>
       </button>
       <picture aria-hidden="true">
-        <source media="(min-width:780px) and (min-aspect-ratio:1/1), (orientation:landscape) and (max-height:540px)" srcset="./house/lop-phong/nha-tuyet-ben-ngoai.webp">
-        <img class="entry-art" src="./house/lop-phong/nha-tuyet-ben-ngoai-doc.webp" alt="" fetchpriority="high">
+        <source media="(min-width:780px) and (min-aspect-ratio:1/1), (orientation:landscape) and (max-height:540px)" srcset="./lop-phong/nha-tuyet-ben-ngoai.webp">
+        <img class="entry-art" src="./lop-phong/nha-tuyet-ben-ngoai-doc.webp" alt="" fetchpriority="high">
       </picture>
       <div class="threshold-glow" aria-hidden="true"></div>
     </div>
     <canvas class="entry-trail" aria-hidden="true"></canvas>
     <div class="entry-guide" aria-hidden="true">
-      <img class="entry-glide" src="./house/lop-phong/courier/away.webp" width="384" height="384" alt="">
-      <img class="entry-push-art" src="./house/lop-phong/courier/push.webp" width="512" height="512" alt="" hidden>
+      <img class="entry-glide" src="./lop-phong/courier/away.webp" width="384" height="384" alt="">
+      <img class="entry-push-art" src="./lop-phong/courier/push.webp" width="512" height="512" alt="" hidden>
       <canvas class="entry-push"></canvas>
-      <img class="entry-through" src="./house/lop-phong/courier/back.webp" width="384" height="384" alt="">
+      <img class="entry-through" src="./lop-phong/courier/back.webp" width="384" height="384" alt="">
     </div>
   </div>
   <canvas class="entry-flurries" aria-hidden="true"></canvas>
@@ -528,8 +512,8 @@ html.house-window-bg #snow{display:block!important;position:fixed!important;inse
       <div id="room-stage">
         <div id="architecture">
           <picture>
-            <source id="portrait-room" media="(orientation:portrait) and (max-width:649px)" srcset="./house/lop-phong/gac-mai-noel-doc.webp">
-            <img class="room-plane" src="./house/lop-phong/gac-mai-san-go.webp" width="1586" height="992" alt="" fetchpriority="high">
+            <source id="portrait-room" media="(orientation:portrait) and (max-width:649px)" srcset="./lop-phong/gac-mai-noel-doc.webp">
+            <img class="room-plane" src="./lop-phong/gac-mai-san-go.webp" width="1586" height="992" alt="" fetchpriority="high">
           </picture>
           <canvas id="hearth" width="260" height="360" aria-hidden="true"></canvas>
           <button id="wall-names" type="button" aria-haspopup="dialog" title="Sửa tên trên tường">
@@ -541,42 +525,42 @@ html.house-window-bg #snow{display:block!important;position:fixed!important;inse
           </button>
         </div>
         <div id="room-tree" class="room-prop">
-          <img src="./house/lop-phong/cay-thong-va-qua.webp" width="1086" height="1448" alt="">
+          <img src="./lop-phong/cay-thong-va-qua.webp" width="1086" height="1448" alt="">
           <canvas id="tree-fairy-lights" aria-hidden="true"></canvas>
         </div>
         <div id="room-snowmen" class="room-prop">
-          <img class="poster" src="./house/lop-phong/nguoi-tuyet-cap-doi.webp" width="750" height="700" alt="">
+          <img class="poster" src="./lop-phong/nguoi-tuyet-cap-doi.webp" width="750" height="700" alt="">
         </div>
         <div id="room-globe" class="room-prop globe-art">
-          <img class="globe-glass" src="./house/lop-phong/cau-tuyet-gac-mai.webp" width="264" height="330" alt="">
+          <img class="globe-glass" src="./lop-phong/cau-tuyet-gac-mai.webp" width="264" height="330" alt="">
           <canvas class="globe-far" aria-hidden="true"></canvas>
-          <img class="globe-pair" src="./house/lop-phong/cap-doi-gac-mai.webp" width="264" height="330" alt="">
+          <img class="globe-pair" src="./lop-phong/cap-doi-gac-mai.webp" width="264" height="330" alt="">
           <canvas class="globe-near" aria-hidden="true"></canvas>
         </div>
         <div id="room-table" class="room-prop">
           <div class="desk-cassette" aria-hidden="true">
-            <img src="./house/lop-phong/vo-cassette-do.webp" width="1579" height="996" alt="">
+            <img src="./lop-phong/vo-cassette-do.webp" width="1579" height="996" alt="">
             <span class="tape-roll"></span><span class="tape-roll right"></span>
           </div>
           <svg class="desk-stationery" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
             <g class="desk-envelope-shape" transform="matrix(5.80 .21 -2 3.25 556 269)">
-              <image href="./house/lop-phong/phong-bi-buu-dien.webp" width="104" height="44" preserveAspectRatio="none"/>
+              <image href="./lop-phong/phong-bi-buu-dien.webp" width="104" height="44" preserveAspectRatio="none"/>
             </g>
           </svg>
           <div id="room-projector" class="projector-rig">
-            <img class="projector-machine" src="./house/lop-phong/phim-do-truoc.webp" width="393" height="560" alt="">
-            <span class="projector-reel"><img src="./house/lop-phong/phim-do-cuon.webp" alt=""></span>
+            <img class="projector-machine" src="./lop-phong/phim-do-truoc.webp" width="393" height="560" alt="">
+            <span class="projector-reel"><img src="./lop-phong/phim-do-cuon.webp" alt=""></span>
           </div>
         </div>
       </div>
       <div id="flight-layer">
         <div id="flight-shadow"></div>
         <div id="flight-sprite"><div id="avatar">
-          <img data-pose="right" src="./house/lop-phong/courier/side.webp" alt="">
-          <img data-pose="back" src="./house/lop-phong/courier/back.webp" alt="">
-          <img data-pose="back-right" src="./house/lop-phong/courier/away.webp" alt="">
-          <img data-pose="front-right" src="./house/lop-phong/courier/angle.webp" alt="">
-          <img data-pose="front" class="active" src="./house/lop-phong/courier/front.webp" alt="">
+          <img data-pose="right" src="./lop-phong/courier/side.webp" alt="">
+          <img data-pose="back" src="./lop-phong/courier/back.webp" alt="">
+          <img data-pose="back-right" src="./lop-phong/courier/away.webp" alt="">
+          <img data-pose="front-right" src="./lop-phong/courier/angle.webp" alt="">
+          <img data-pose="front" class="active" src="./lop-phong/courier/front.webp" alt="">
         </div></div>
       </div>
     </div>
@@ -626,7 +610,7 @@ html.house-window-bg #snow{display:block!important;position:fixed!important;inse
 <section id="voice-player">
 <section class="object">
 <button id="target" aria-label="Chạm vào băng để nghe lời nhắn">
-<img id="tape" alt="" draggable="false" src="./house/lop-phong/vo-cassette-do.webp">
+<img id="tape" alt="" draggable="false" src="./lop-phong/vo-cassette-do.webp">
 <span class="tape-roll"></span><span class="tape-roll right"></span>
 <span class="hub"></span><span class="hub right"></span>
 </button>
@@ -655,7 +639,7 @@ html.house-window-bg #snow{display:block!important;position:fixed!important;inse
 </dialog>
 <dialog id="cinema" aria-label="Máy chiếu phim kỷ niệm">
   <div class="cinema-dimmer"></div><canvas class="cinema-beam" aria-hidden="true"></canvas>
-  <img class="cinema-chibi" src="./house/lop-phong/courier/hug.webp" alt="">
+  <img class="cinema-chibi" src="./lop-phong/courier/hug.webp" alt="">
   <video class="cinema-screen" playsinline controls preload="none" aria-label="Video kỷ niệm" data-movie="demo-dieu-uoc-duoi-goc-thong.mp4"></video>
   <button class="cinema-play" type="button" hidden>Phát phim</button>
   <p class="cinema-error" role="status" hidden>Không tải được video kỷ niệm.</p>
@@ -672,7 +656,7 @@ html.house-window-bg #snow{display:block!important;position:fixed!important;inse
   <div class="winter-opening">
     <div class="winter-view"></div>
   </div>
-  <img class="winter-guide" src="./house/lop-phong/courier/away.webp" alt="">
+  <img class="winter-guide" src="./lop-phong/courier/away.webp" alt="">
   <p class="winter-status" role="status" hidden></p>
   <button type="button" class="winter-return" aria-label="Quay lại căn phòng">← Về phòng</button>
 </dialog>
@@ -681,7 +665,7 @@ html.house-window-bg #snow{display:block!important;position:fixed!important;inse
   <div class="memory-guide mail-courier" aria-hidden="true"><i class="pose-flight"></i><i class="pose-hug"></i><i class="pose-offer"></i><i class="pose-return"></i></div>
   <div class="mail-flight"><div class="mail-envelope">
     <div class="mail-back" aria-hidden="true"></div>
-    <img class="mail-flap" src="./house/lop-phong/nap-thu-tuyet.webp" alt="" draggable="false">
+    <img class="mail-flap" src="./lop-phong/nap-thu-tuyet.webp" alt="" draggable="false">
     <article class="mail-note">
       <div class="mail-scroll" tabindex="0" role="region" aria-label="Nội dung thư">
         <div class="mail-sheet">
@@ -693,9 +677,9 @@ html.house-window-bg #snow{display:block!important;position:fixed!important;inse
       <button type="button" class="mail-more" aria-label="Cuộn xuống đọc tiếp" hidden></button>
     </article>
     <div class="mail-pocket" aria-hidden="true">
-      <img src="./house/lop-phong/tui-thu-tuyet.webp" alt="" draggable="false">
+      <img src="./lop-phong/tui-thu-tuyet.webp" alt="" draggable="false">
     </div>
-    <img class="mail-seal" src="./house/lop-phong/sap-do-bong-tuyet.webp" alt="" draggable="false">
+    <img class="mail-seal" src="./lop-phong/sap-do-bong-tuyet.webp" alt="" draggable="false">
   </div></div>
   <form method="dialog" class="mail-dismiss"><button aria-label="Đóng lá thư" autofocus>×</button></form>
 </dialog>
@@ -708,14 +692,15 @@ html.house-window-bg #snow{display:block!important;position:fixed!important;inse
   <button type="button" class="memory-return" autofocus>↶ Treo lại ảnh</button>
 </dialog>
 </div>
-<link rel="stylesheet" href="./styles-unified-room.css">
-<script src="./house/nr2-e4c55378593b4571d8e1.js"></script>
+<link rel="stylesheet" href="./styles-unified-room.css?v=20261224-10">
+<script src="./js/unified/static-room.js"></script>
+<script src="./js/room/nr2.js?v=20261224-10"></script>
 <script src="./js/idb-storage.js"></script>
 
 <script>// Static snapshot loader. Loads local config.json; no FestGift API call.
 window.APP_CONFIG_PROMISE = fetch('./config.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error('config.json unavailable'); return r.json(); }).then(j => { if (!j.success || !j.data || !j.data.settings) throw new Error('Invalid local config'); window.APP_CONFIG = j.data.settings; return window.APP_CONFIG; });
-</script><script defer="" src="./js/gs/main.js?v=20261224-7" type="module"></script><script defer="" src="./js/nm/main.js?v=20261224-7" type="module"></script>
-<script defer src="./js/unified/app-controller.js"></script>
+</script><script defer="" src="./js/gs/main.js?v=20261224-7" type="module"></script><script defer="" src="./js/nm/main.js?v=20261224-8" type="module"></script>
+<script defer src="./js/unified/app-controller.js?v=20261224-9"></script>
 
 <style>
         #previewModeWatermark { position: fixed; left: 50%; top: 50%; z-index: 99998; display: flex; flex-direction: column; align-items: center; gap: .35em;

@@ -4096,7 +4096,14 @@ function M0(
   const hitCanvas = z.renderer.domElement;
   const gestures = new Map();
   let multiTouch = false;
-  const isCanvasTarget = (event) => event.target === hitCanvas || event.target === document.getElementById("snow");
+  // The canvas sits under transparent overlays (caption, hint, veil, decor) and has pointer-events:none,
+  // so accept any tap that is not on real UI and raycast from its screen position instead.
+  const UI_TARGETS = "button,a,input,textarea,select,label,[role=button],#wish,#tools,#next,#letter,#lock,#globe,#frost,#unified-room-layer";
+  const isCanvasTarget = (event) => {
+    const t = event.target;
+    if (t === hitCanvas || t === document.getElementById("snow")) return true;
+    return !!t && t.nodeType === 1 && !t.closest(UI_TARGETS);
+  };
   function pointerStart(event) {
     if (!o7 || !isCanvasTarget(event) || (event.button !== 0 && event.pointerType !== "touch")) return;
     gestures.set(event.pointerId, { x: event.clientX, y: event.clientY, moved: false });
@@ -4913,7 +4920,7 @@ function r1(z) {
     finale: z["enableFinale"] !== !0x1,
     finaleTexts: M(z["finaleTexts"], 0xa, 0x10),
     finaleScene: Ni[0].id,
-    houseUrl: typeof z["houseUrl"] === "string" ? z["houseUrl"] : "./house/index.html?from=hanoi",
+    houseUrl: typeof z["houseUrl"] === "string" ? z["houseUrl"] : "",
     bridgeTexts: Array.isArray(z["bridgeTexts"]) ? z["bridgeTexts"] : ["Mình về nhà nhé", "Linh"],
     windowHint: typeof z["windowHint"] === "string" ? z["windowHint"] : "Chạm để về căn gác nhé",
     windowSeconds: Number(z["windowSeconds"]) || 75,
@@ -6953,119 +6960,13 @@ async function U1() {
     !ee &&
       (await Sr(Gt("replay"), { autoMs: 0x3b9aca00 }), location["reload"]()));
 }
-function N1(z) {
-  let U = document["createElement"]("canvas");
-  ((U["className"] = "fn-snow"),
-    z["insertBefore"](U, z["querySelector"](".fn-hint") || null));
-  let m = U["getContext"]("2d"),
-    Y = (K) => {
-      let Z = document["createElement"]("canvas");
-      ((Z["width"] = K["naturalWidth"]), (Z["height"] = K["naturalHeight"]));
-      let R = Z["getContext"]("2d", { willReadFrequently: !0x0 });
-      R["drawImage"](K, 0x0, 0x0);
-      let w = R["getImageData"](0x0, 0x0, Z["width"], Z["height"]),
-        J = w["data"];
-      for (let W = 0x0; W < J["length"]; W += 0x4) {
-        let V = Math["max"](J[W], J[W + 0x1], J[W + 0x2]);
-        if (V < 0x6) {
-          J[W + 0x3] = 0x0;
-          continue;
-        }
-        ((J[W] = Math["min"](0xff, (J[W] * 0xff) / V)),
-          (J[W + 0x1] = Math["min"](0xff, (J[W + 0x1] * 0xff) / V)),
-          (J[W + 0x2] = Math["min"](0xff, (J[W + 0x2] * 0xff) / V)),
-          (J[W + 0x3] = V));
-      }
-      return (R["putImageData"](w, 0x0, 0x0), Z);
-    },
-    E = [0x1, 0x2, 0x3, 0x4, 0x5, 0x6]["map"]((b) => {
-      let K = { ready: !0x1, src: null },
-        Z = new Image();
-      return (
-        (Z["onload"] = () => {
-          try {
-            K["src"] = Y(Z);
-          } catch {
-            K["src"] = Z;
-          }
-          K["ready"] = !0x0;
-        }),
-        (Z["src"] = ie("xmas/snow-" + b + ".webp")),
-        K
-      );
-    }),
-    G = At["tier"] === "low",
-    k = matchMedia("(prefers-reduced-motion:\x20reduce)")["matches"],
-    M = 0x0,
-    X = 0x0,
-    B = 0x1,
-    H = [],
-    S = 0x0,
-    j = 0x0,
-    D = (b) => {
-      let K = Math["random"]();
-      return {
-        x: Math["random"]() * M,
-        y: b ?? Math["random"]() * X,
-        z: K,
-        s: (0x8 + K * K * 0x1c) * (M < 0x258 ? 0.8 : 0x1),
-        v: 0x12 + K * 0x2e,
-        ph: Math["random"]() * 6.28,
-        sw: 0x8 + K * 0x16,
-        r: Math["random"]() * 6.28,
-        vr: (Math["random"]() - 0.5) * 0.9,
-        im: E[(Math["random"]() * E["length"]) | 0x0],
-        a: 0.35 + K * 0.55,
-      };
-    },
-    N = () => {
-      ((B = Math["min"](0x2, devicePixelRatio || 0x1)),
-        (M = innerWidth),
-        (X = innerHeight),
-        (U["width"] = Math["round"](M * B)),
-        (U["height"] = Math["round"](X * B)));
-      let b = Math["round"](
-        (G ? 0x20 : 0x3a) *
-          Math["min"](1.4, Math["max"](0.6, (M * X) / (0x500 * 0x320))) *
-          (k ? 0.5 : 0x1),
-      );
-      for (; H["length"] < b; ) H["push"](D());
-      H["length"] = b;
-    };
-  (N(), addEventListener("resize", N));
-  let q = (b) => {
-    S = requestAnimationFrame(q);
-    let K = Math["min"](0.05, (b - (j || b)) / 0x3e8);
-    ((j = b),
-      m["setTransform"](B, 0x0, 0x0, B, 0x0, 0x0),
-      m["clearRect"](0x0, 0x0, M, X));
-    for (let Z of H)
-      ((Z["y"] += Z["v"] * K * (k ? 0.5 : 0x1)),
-        (Z["ph"] += K * 0.9),
-        (Z["r"] += Z["vr"] * K),
-        Z["y"] > X + 0x1e && Object["assign"](Z, D(-0x1e)),
-        Z["im"]["ready"] &&
-          (m["save"](),
-          (m["globalAlpha"] = Z["a"]),
-          m["translate"](Z["x"] + Math["sin"](Z["ph"]) * Z["sw"], Z["y"]),
-          m["rotate"](Z["r"]),
-          m["drawImage"](
-            Z["im"]["src"],
-            -Z["s"] / 0x2,
-            -Z["s"] / 0x2,
-            Z["s"],
-            Z["s"],
-          ),
-          m["restore"]()));
-  };
-  return (
-    (S = requestAnimationFrame(q)),
-    {
-      stop() {
-        (cancelAnimationFrame(S), U["remove"]());
-      },
-    }
-  );
+// "Về nhà": màn cuối duy nhất. Không còn cảnh Đêm Thánh; bấm nút → camera 3D bay tới ngôi nhà
+// trong nền, rồi hoà vào ảnh ngôi nhà tuyết và chibi mở cửa (do app-controller điều phối).
+async function goHomeScene() {
+  Ie("");
+  tn("");
+  document.body.dataset.scene = "home";
+  if (window.__noelApp && window.__noelApp.goHome) await window.__noelApp.goHome();
 }
 function overviewBg(options) {
   try {
@@ -7124,11 +7025,11 @@ async function loadWindowRainData() {
   const draft = await requestWindowDraft();
   if (draft) return draft;
   try {
-    const res = await fetch("./house/data/noel-room.json", { cache: "force-cache" });
+    const res = await fetch("./data/noel-room.json", { cache: "force-cache" });
     if (res.ok) {
       const json = await res.json();
       const w = json && (json.data || json.window || json);
-      const base = new URL("./house/", location.href);
+      const base = new URL("./", location.href);
       const data = normalizeWindowData({
         lines: w && w.windowWishes,
         photos: (w && w.windowPhotos ? w.windowPhotos : []).map((p) => new URL(String(p).replace(/^\.\//, ""), base).href),
@@ -7138,6 +7039,8 @@ async function loadWindowRainData() {
   } catch (e) {}
   return { lines: WINDOW_RAIN_DEFAULT.lines.slice(), photos: [] };
 }
+// Unified (no-iframe) room calls this when the chibi opens the window so the rain gets real wishes/photos.
+window.__noelWindowRainData = loadWindowRainData;
 // Che do cua so gac mai (act=3&bg=house): CHI co nen 3D + cay thong + mua chu/anh.
 // Khong finale, khong phao hoa, khong loi chuc, khong trang phu.
 async function F2() {
@@ -7187,315 +7090,6 @@ async function F2() {
       await ensureWorldTree({ lit: !0x0 });
     } catch (e) {}
   }
-}
-async function F1() {
-  (await Bi(),
-    Oi(0x12c),
-    Ie(""),
-    tn(""),
-    On["set"](0.9),
-    En["set"](0.85),
-    Te["set"](0x0, 0x578),
-    ws({}),
-    document.getElementById("snow") &&
-      (document.getElementById("snow").style.visibility = "visible"));
-  let z = gc(0x3e8);
-  (At["mood"]("xfinale", 0x898),
-    At["setLinear"](!0x0),
-    At["bloom"](0.4 * i1, 0.35, 0x4b0),
-    de["scatter"]({ radius: 0x34, ms: 0xa28 }),
-    de["fade"](0x0, 0x640),
-    fc["fade"](0.12, 0x5dc));
-  let G = Ae("#finale");
-  N1(G);
-  // No second DOM sleigh: use the existing 3D sky flight.
-  let Z = () => innerWidth / innerHeight > 1.05,
-    w = G["querySelector"](".fn-img"),
-    J = G["querySelector"](".fn-flash"),
-    F = G["querySelector"](".fn-person"),
-    P = F && F["querySelector"]("img");
-  (F && (F["hidden"] = !_t["finalePhoto"]),
-    G["classList"]["toggle"]("has-person", !!_t["finalePhoto"]),
-    P &&
-      _t["finalePhoto"] &&
-      ((P["onerror"] = () => {
-        ((F["hidden"] = !0x0),
-          G["classList"]["remove"]("has-person", "fn-side"));
-      }),
-      (P["onload"] = () => o2()),
-      (P["src"] = _t["finalePhoto"])));
-  let o2 = () => {
-      if (!F || F["hidden"]) return;
-      let oP = innerWidth,
-        oI = oz(),
-        oC = Z(),
-        oT = Sd(
-          oP,
-          oI,
-          o8(),
-          o5[o7()] ?? 0.1,
-          oC,
-          l0(o6["id"], oC),
-          _t["finalePhotoPos"],
-        )["person"],
-        { fx: i2, fy: i3, ph: i4 } = oT;
-      let i7 = oU(),
-        i8 = oI - i7["box"],
-        i9 = i7["narrow"] ? (oP - i7["iw"]) / 0x2 : 0x0;
-      Object["assign"](F["style"], {
-        left: i2 - i9 + "px",
-        top: i3 - i8 + "px",
-        height: i4 + "px",
-      });
-    },
-    o3 = {},
-    o4 = {},
-    o5 = {},
-    o6 = hc(_t["finaleScene"]),
-    o7 = () => ie(Z() ? o6["wide"] : o6["tall"]),
-    o8 = () => o3[o7()] || (Z() ? 0x2 : 1.06),
-    oz = () => innerHeight,
-    oU = () => {
-      let oP = innerWidth,
-        oI = innerHeight,
-        oC = oz(),
-        oT = o8(),
-        {
-          box: i2,
-          dw: i3,
-          dh: i4,
-          shift: i5,
-          cut: i6,
-          narrow: i7,
-        } = Sd(oP, oC, oT, o5[o7()] ?? 0.1, Z());
-      return {
-        box: i2,
-        ih: i4,
-        iw: i3,
-        narrow: i7,
-        shift: i5,
-        lift: oI - oC,
-        top: (oC - i2 + Math["max"](0x0, i6 - i5)) / oI,
-      };
-    },
-    oY = () => {
-      let oP = oU();
-      (G["style"]["setProperty"]("--r", o8()),
-        G["style"]["setProperty"]("--town-h", oP["box"] + "px"),
-        G["style"]["setProperty"]("--town-b", oP["lift"] + "px"),
-        G["classList"]["toggle"]("town-lift", oP["lift"] > 0x0),
-        G["classList"]["toggle"]("fn-side", !!_t["finalePhoto"] && Z()),
-        G["style"]["setProperty"](
-          "--town-w",
-          oP["narrow"] ? oP["iw"] + "px" : "100%",
-        ),
-        G["classList"]["toggle"]("town-narrow", !!oP["narrow"]),
-        G["classList"]["toggle"]("town-topcut", Z() && oP["shift"] > 0x2),
-        G["style"]["setProperty"](
-          "--town-pos",
-          oP["ih"] > oP["box"]
-            ? ((oP["shift"] / (oP["ih"] - oP["box"])) * 0x64)["toFixed"](0x2) +
-                "%"
-            : "0%",
-        ),
-        o2(),
-        oj["setSky"](oX()));
-    },
-    oE = (oP) =>
-      new Promise((oI) => {
-        if (o3[oP]) return oI(!0x0);
-        let oC = new Image();
-        ((oC["onload"] = () => {
-          o3[oP] = oC["naturalWidth"] / oC["naturalHeight"];
-          try {
-            let oT = Math["max"](0x8, Math["round"](0x40 / o3[oP])),
-              i2 = document["createElement"]("canvas");
-            ((i2["width"] = 0x40), (i2["height"] = oT));
-            let i3 = i2["getContext"]("2d", { willReadFrequently: !0x0 });
-            i3["drawImage"](oC, 0x0, 0x0, 0x40, oT);
-            let i4 = i3["getImageData"](0x0, 0x0, 0x40, oT)["data"],
-              i5 = (i7) => {
-                let i8 = 0x0;
-                for (let i9 = 0x0; i9 < 0x40; i9++)
-                  i4[(i7 * 0x40 + i9) * 0x4 + 0x3] > 0x80 && i8++;
-                return i8 / 0x40;
-              },
-              i6 = 0x0;
-            for (; i6 < oT && i5(i6) < 0.02; ) i6++;
-            for (o5[oP] = i6 / oT; i6 < oT && i5(i6) < 0.5; ) i6++;
-            o4[oP] = i6 / oT;
-          } catch {
-            ((o4[oP] = 0.3), (o5[oP] = 0.1));
-          }
-          oI(!0x0);
-        }),
-          (oC["onerror"] = () => oI(!0x1)),
-          (oC["src"] = oP));
-      });
-  async function oG(oP) {
-    let oI = o7(),
-      oC = await oE(oI);
-    if (
-      (!oC &&
-        o6["id"] !== Ni[0x0]["id"] &&
-        ((o6 = Ni[0x0]), (oI = o7()), (oC = await oE(oI))),
-      G["classList"]["toggle"]("no-town", !oC),
-      !oC)
-    )
-      return;
-    if (w["getAttribute"]("src") === oI) {
-      oY();
-      return;
-    }
-    let oT = G["querySelector"](".fn-town");
-    (oP && (oT["classList"]["add"]("swap"), await se(0x1c2)),
-      (w["src"] = oI),
-      (J["style"]["webkitMaskImage"] = J["style"]["maskImage"] =
-        "url(\x27" + oI + "\x27)"),
-      oY(),
-      oP &&
-        (await (w["decode"] ? w["decode"]()["catch"](() => {}) : se(0x32)),
-        oT["classList"]["remove"]("swap")));
-  }
-  let ok = () =>
-      G["classList"]["contains"]("no-town")
-        ? 0.82
-        : Math["max"](0.24, oU()["top"] + 0.01),
-    oX = () => ({ lo: Math["max"](-0.05, 0.5 - ok() + 0.1), hi: 0.38 }),
-    oB = () => {
-      let oP = ok(),
-        oI = Math["max"](0.08, 0x64 / innerHeight),
-        oC = oP - 0.04;
-      return {
-        cy: (oI + oC) / 0x2,
-        h: Math["min"](Z() ? 0.24 : 0.2, (oC - oI) * 0.8),
-      };
-    },
-    oH = null,
-    oj = a1();
-  (oj["refresh"](),
-    await oG(!0x1),
-    addEventListener("resize", () => oG(!0x1)),
-    oj["setFlash"]((oP, oI, oC, oT) => {
-      if (G["classList"]["contains"]("no-town")) return;
-      let i2 =
-        ((oC[0x0] * 0xff) | 0x0) +
-        "," +
-        ((oC[0x1] * 0xff) | 0x0) +
-        "," +
-        ((oC[0x2] * 0xff) | 0x0);
-      ((J["style"]["background"] =
-        "radial-gradient(70%\x2060%\x20at\x20" +
-        (oP * 0x64)["toFixed"](0x1) +
-        "%\x200%,\x20rgba(" +
-        i2 +
-        ",0.9),\x20rgba(" +
-        i2 +
-        ",0.3)\x2045%,\x20rgba(" +
-        i2 +
-        ",0)\x2080%)"),
-        oH && oH["cancel"](),
-        (oH = J["animate"](
-          [{ opacity: Math["min"](0x1, oT) * 0.5 }, { opacity: 0x0 }],
-          { duration: 0x640, easing: "cubic-bezier(.2,.7,.3,1)" },
-        )));
-    }),
-    addEventListener("resize", () => oj["setSky"](oX())),
-    z["then"](() => oj["refresh"]()),
-    _r && _r["arm"](),
-    Jn(G));
-  let oD = oj["VIEW"],
-    oN = oX(),
-    oq = (oP) => oD["h"] * oP,
-    oK = Z() ? oD["w"] * 0.76 : -oD["w"] * 0.68,
-    oZ = Z() ? oq(0.4) : oq(0.415);
-  // Chi giu MOT mat trang cua nen 3D (khong them trang phu trong scene At).
-  // Thu nho nhe nen 3D de nhin tong quan, khong bi anh nha tho phu kin.
-  overviewBg({ factor: 1.24, ms: 2800 });
-  let oR = _t["finaleTexts"]["length"]
-      ? _t["finaleTexts"]
-      : ["Merry\x20Christmas", _t["name"] || String(_t["year"])],
-    oe = [0x5, 0x3, 0x1, 0x0],
-    ot = true,
-    oV = 0;
-  // No end-card, replay, scene picker or text-toggle DOM is created.
-  requestAnimationFrame(() => oY());
-  let oO = 0x0;
-  (addEventListener("pointerup", (oT) => {
-    if (
-      oT["target"]["closest"] &&
-      oT["target"]["closest"]("button,\x20#tools")
-    )
-      return;
-    let i2 = performance["now"]();
-    if (i2 - oO < 0x118) return;
-    oO = i2;
-    let i3 = ((oT["clientX"] / innerWidth) * 0x2 - 0x1) * oD["w"],
-      i4 = ((0x1 - (oT["clientY"] / innerHeight) * 0x2) * oD["h"]) / 0x2;
-    oj["fire"](
-      i3,
-      Math["max"](-oD["h"] * 0.1, i4),
-      Math["random"]() < 0.22
-        ? 0x2
-        : Math["random"]() < 0.3
-          ? 0x4
-          : (Math["random"]() * 0x2) | 0x0,
-    );
-  }),
-    await se(0x384));
-  let oF = () =>
-      Zn
-        ? Zn["fly"]({
-            width: Math["min"](oD["w"] * 0.75, 0xd),
-            viewW: oD["w"] * 0x2,
-            y0: oZ - oD["h"] * 0.12,
-            y1: oZ + oD["h"] * 0.02,
-            ms: ee ? 0xbb8 : 0x1d4c,
-            z: -0x6,
-            arc: oD["h"] * 0.05,
-            silhouette: 0.92,
-            glow: 0.5,
-          })
-        : Promise["resolve"](),
-    oQ = oF();
-  (await se(ee ? 0x5dc : 0xed8),
-    oj["fire"](-oD["w"] * 0.4, oq(oN["lo"] + 0.14), 0x0, 0x0),
-    await se(0x17c),
-    oj["fire"](oD["w"] * 0.4, oq(oN["lo"] + 0.2), 0x1, 0x1),
-    await se(0x384),
-    await oQ,
-    G["classList"]["add"]("hint-on"),
-    setTimeout(() => G["classList"]["remove"]("hint-on"), 0x1450));
-  for (let oT = 0x0; oT < oR["length"]; oT++)
-    (oj["text"](oR[oT], oe[oT % oe["length"]], oR, oB()),
-      await se(0x640),
-      oj["fire"](-oD["w"] * 0.6, oq(oN["lo"] + 0.03), 0x3),
-      await se(0x1f4),
-      oj["fire"](oD["w"] * 0.6, oq(oN["lo"] + 0.06), oT % 0x2 ? 0x2 : 0x4),
-      await se(0x384),
-      oj["fire"](-oD["w"] * 0.64, oq(oN["hi"] - 0.04), 0x1),
-      oj["fire"](oD["w"] * 0.64, oq(oN["hi"] - 0.06), 0x0),
-      await se(0x708),
-      oj["fire"](0x0, oq(oN["lo"] + 0.08), 0x4, 0x1),
-      await se(0x514));
-  (requestAnimationFrame(() => oY()), await oj["barrage"]());
-  if (Id["get"]("act") === "3") {
-    const persistent = Id["get"]("bg") === "house";
-    const started = performance["now"](), limit = (Number(Id["get"]("winctl")) || _t["windowSeconds"]) * 0x3e8;
-    window["noelWinReady"] && window["noelWinReady"]("ready");
-    let count = 0;
-    while (persistent || performance["now"]() - started < limit) {
-      await se(0x208 + Math["random"]() * 0x2d0);
-      if (++count % 0xb === 0) await oj["barrage"](); else oj["random"]();
-    }
-    if (!persistent) window["noelWinReady"] && window["noelWinReady"]("done");
-    return;
-  }
-  // Unified v2: Màn 8 dừng tại Đêm Thánh và chờ người dùng bấm “Về nhà”.
-  // Không bridge text, không auto-home, không location.href/reload sang house.
-  G["classList"]["add"]("finale-complete");
-  window.dispatchEvent(new CustomEvent("noel:finale-complete"));
-  return;
 }
 async function O1() {
   for (let o = 0x0; o < 0x28 && !window["APP_CONFIG_PROMISE"]; o++)
@@ -7659,7 +7253,7 @@ async function O1() {
     globe: A1,
     ornaments: C1,
     letter: P1,
-    finale: () => (_t["finale"] ? F1() : U1()),
+    finale: () => goHomeScene(),
   };
   if (Id["get"]("bg") === "house") {
     await F2();
