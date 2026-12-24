@@ -32,3 +32,13 @@ html.noel-home-loading #unified-go-home{pointer-events:none;opacity:.7}html.noel
 
 /* Single chibi: the indoor avatar appears only once the outdoor guide crosses the door threshold. */
 html:not(.noel-avatar-live) #unified-room-layer #avatar,html:not(.noel-avatar-live) #unified-room-layer #flight-sprite{opacity:0!important;visibility:hidden!important}
+/* The room uses the bundled voice only; hide the personal file picker. */
+.voice-files{display:none!important}
+/* Window opens to the snowy 3D world; drag/touch gestures remain available on the canvas. */
+html.noel-window-world #winter-window{touch-action:none}
+html.noel-window-world #winter-window .winter-return{display:block!important;pointer-events:auto!important}
+html.noel-window-closing #winter-window .winter-opening{display:block!important;clip-path:none!important;pointer-events:none!important}
+html.noel-window-closing #winter-window .winter-guide{display:block!important;left:50%;top:55%;opacity:1;animation:winter-guide-return-home .85s cubic-bezier(.2,.75,.25,1) forwards}
+html.noel-window-closing #winter-window .winter-return{pointer-events:none!important;opacity:0;transition:opacity .2s ease}
+@keyframes winter-guide-return-home{0%{transform:translate(-50%,-80%) scale(1);opacity:1}65%{transform:translate(-50%,-90%) scale(.72) rotate(-8deg);opacity:1}100%{transform:translate(-170%,-260%) scale(.18) rotate(-14deg);opacity:0}}
+

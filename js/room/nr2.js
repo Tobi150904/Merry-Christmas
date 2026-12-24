@@ -18,10 +18,20 @@
   }
   function close(){
     if(!active)return;
-    active=!1;document.documentElement.classList.remove("noel-window-active");
+    active=!1;
+    document.documentElement.classList.remove("noel-window-active");
+    document.documentElement.classList.remove("noel-window-world");
+    document.documentElement.classList.add("noel-window-closing");
+    T.style.left="50%";
+    T.style.top="55%";
+    T.classList.add("winter-guide-flying-home");
     try{window.__gsbg?.hideRain?.();window.__gsbg?.pause?.()}catch{}
-    window.__noelApp?.closeWindow?.();
-    try{i.close()}catch{}
+    setTimeout(()=>{
+      document.documentElement.classList.remove("noel-window-closing");
+      T.classList.remove("winter-guide-flying-home");
+      window.__noelApp?.closeWindow?.();
+      try{i.close()}catch{}
+    },850);
   }
   i.addEventListener("cancel",e=>{e.preventDefault();close()});
   V.addEventListener("click",e=>{e.preventDefault();close()});
