@@ -22,7 +22,7 @@ var W0=Object['defineProperty'],X0=(o,i)=>{for(var z in i)W0(o,z,{'get':i[z],'en
         dpr: 0x2,
         bloomScale: 0x1,
         petals: 0x8c,
-        sparkles: 0x578,
+        sparkles: 0x0,
         fw: 0xb3b0,
         skyLanterns: 0x1e,
         snow: 0xc80,
@@ -32,7 +32,7 @@ var W0=Object['defineProperty'],X0=(o,i)=>{for(var z in i)W0(o,z,{'get':i[z],'en
         dpr: 1.75,
         bloomScale: 0.6,
         petals: 0x5a,
-        sparkles: 0x384,
+        sparkles: 0x0,
         fw: 0x7d00,
         skyLanterns: 0x16,
         snow: 0x898,
@@ -42,7 +42,7 @@ var W0=Object['defineProperty'],X0=(o,i)=>{for(var z in i)W0(o,z,{'get':i[z],'en
         dpr: 1.35,
         bloomScale: 0.45,
         petals: 0x32,
-        sparkles: 0x1f4,
+        sparkles: 0x0,
         fw: 0x4650,
         skyLanterns: 0xc,
         snow: 0x514,
@@ -268,6 +268,7 @@ var W0=Object['defineProperty'],X0=(o,i)=>{for(var z in i)W0(o,z,{'get':i[z],'en
   }
   let oK = performance["now"](),
     oZ = !0x0,
+    oP = !0x1,
     oR = 0x0,
     oe = { t: 0x0 };
   function ow(oJ) {
@@ -305,7 +306,7 @@ var W0=Object['defineProperty'],X0=(o,i)=>{for(var z in i)W0(o,z,{'get':i[z],'en
   }
   return (
     document["addEventListener"]("visibilitychange", () => {
-      ((oZ = !document["hidden"]), (oK = performance["now"]()));
+      ((oZ = !document["hidden"] && !oP), (oK = performance["now"]()));
     }),
     oB(),
     {
@@ -326,6 +327,9 @@ var W0=Object['defineProperty'],X0=(o,i)=>{for(var z in i)W0(o,z,{'get':i[z],'en
       look: ob,
       startRendering() {
         oR || ((oK = performance["now"]()), (oR = requestAnimationFrame(ow)));
+      },
+      setPaused(oJ) {
+        ((oP = !!oJ), (oZ = !oP && !document["hidden"]), (oK = performance["now"]()));
       },
       mood(oJ, oW = 0x640) {
         let on = o8[oJ] || o8["night"],
@@ -1903,45 +1907,12 @@ function o0() {
     },
   };
 }
-var Ni = [
-    { id: "ducba", name: "Nhà\x20thờ\x20Đức\x20Bà\x20Sài\x20Gòn" },
-    { id: "nhatholon", name: "Nhà\x20thờ\x20Lớn\x20Hà\x20Nội" },
-    { id: "dalat", name: "Nhà\x20thờ\x20Con\x20Gà\x20Đà\x20Lạt" },
-    { id: "sapa", name: "Nhà\x20thờ\x20đá\x20Sa\x20Pa" },
-    { id: "tandinh", name: "Nhà\x20thờ\x20Tân\x20Định" },
-    { id: "chatam", name: "Nhà\x20thờ\x20Cha\x20Tam" },
-    { id: "phatdiem", name: "Nhà\x20thờ\x20đá\x20Phát\x20Diệm" },
-    { id: "buichu", name: "Nhà\x20thờ\x20chính\x20tòa\x20Bùi\x20Chu" },
-    { id: "phunhai", name: "Vương\x20cung\x20thánh\x20đường\x20Phú\x20Nhai" },
-    { id: "manglang", name: "Nhà\x20thờ\x20Mằng\x20Lăng" },
-    { id: "kontum", name: "Nhà\x20thờ\x20gỗ\x20Kon\x20Tum" },
-    { id: "nhatrang", name: "Nhà\x20thờ\x20đá\x20Nha\x20Trang" },
-    { id: "hoankiem", name: "Hồ\x20Gươm\x20–\x20Tháp\x20Rùa" },
-    { id: "vanmieu", name: "Văn\x20Miếu\x20–\x20Quốc\x20Tử\x20Giám" },
-    { id: "halong", name: "Vịnh\x20Hạ\x20Long" },
-    { id: "trangan", name: "Tràng\x20An\x20–\x20Ninh\x20Bình" },
-    { id: "hagiang", name: "Mã\x20Pí\x20Lèng\x20–\x20Hà\x20Giang" },
-    { id: "fansipan", name: "Đỉnh\x20Fansipan" },
-    { id: "hue", name: "Đại\x20Nội\x20Huế\x20–\x20Ngọ\x20Môn" },
-    { id: "hoian", name: "Phố\x20cổ\x20Hội\x20An\x20–\x20Chùa\x20Cầu" },
-    { id: "caurong", name: "Cầu\x20Rồng\x20Đà\x20Nẵng" },
-    { id: "cauvang", name: "Cầu\x20Vàng\x20Bà\x20Nà" },
-    { id: "ponagar", name: "Tháp\x20Bà\x20Po\x20Nagar" },
-    { id: "gadalat", name: "Ga\x20Đà\x20Lạt" },
-    { id: "benthanh", name: "Chợ\x20Bến\x20Thành" },
-    { id: "buudien", name: "Bưu\x20điện\x20Trung\x20tâm\x20Sài\x20Gòn" },
-    { id: "landmark81", name: "Landmark\x2081\x20–\x20Sài\x20Gòn" },
-    { id: "phuquoc", name: "Dinh\x20Cậu\x20–\x20Phú\x20Quốc" },
-    { id: "cairang", name: "Chợ\x20nổi\x20Cái\x20Răng\x20–\x20Cần\x20Thơ" },
-    { id: "camau", name: "Đất\x20Mũi\x20Cà\x20Mau" },
-    { id: "village", name: "Làng\x20tuyết\x20cổ\x20tích" },
-    { id: "cabin", name: "Nhà\x20gỗ\x20rừng\x20thông" },
-  ]["map"]((o) => ({
-    tall: "finale/" + o["id"] + ".webp?v=6",
-    wide: "finale/" + o["id"] + "-wide.webp?v=6",
-    thumb: "finale/thumb/" + o["id"] + ".webp?v=6",
-    ...o,
-  })),
+var Ni = Object.freeze([Object.freeze({
+    id: "nhatholon", name: "Nhà thờ Lớn Hà Nội",
+    tall: "finale/nhatholon.webp?v=20261224-sky-alpha-1",
+    wide: "finale/nhatholon-wide.webp?v=20261224-sky-alpha-1",
+    thumb: "finale/thumb/nhatholon.webp?v=20261224-sky-alpha-1",
+  })]),
   hc = (o) => Ni["find"]((i) => i["id"] === o) || Ni[0x0],
   YS = {
     wide: { x: 0.5, y: 0.97, h: 0.5 },
@@ -2849,12 +2820,14 @@ function v0(
       oY || (iA = U7);
     },
     painted: oY,
+    state() { return { lit: oX.uLit.value, body: ow.uBody.value, starOpacity: iZ.opacity }; },
     showBody(U7 = 0x640) {
       return (
-        ot && ((ot["visible"] = !0x0), (oO["visible"] = !0x0)),
+        ot && ((ot["visible"] = true), (oO["visible"] = false)),
         P["tween"](U7, (U8) => {
           ((ow["uBody"]["value"] = Math["max"](ow["uBody"]["value"], U8)),
             oA && (oA["opacity"] = ow["uBody"]["value"]));
+          if (oO) oO.visible = U8 >= 0.98;
         })
       );
     },
@@ -2862,11 +2835,6 @@ function v0(
       (P["tween"](0x384, (U7) => {
         oX["uOp"]["value"] = U7;
       }),
-        ot && ((ot["visible"] = !0x0), (oO["visible"] = !0x0)),
-        P["tween"](0x4b0, (U7) => {
-          ((ow["uBody"]["value"] = Math["max"](ow["uBody"]["value"], U7)),
-            oA && (oA["opacity"] = ow["uBody"]["value"]));
-        }),
         await P["tween"](0x44c, (U7) => {
           ((iZ["opacity"] = 0.6 * U7),
             (iw["opacity"] = 0.14 * U7),
@@ -4944,9 +4912,11 @@ function r1(z) {
     signature: k(U(H && H["signature"], 0x28)) || U(z["senderName"], 0x28),
     finale: z["enableFinale"] !== !0x1,
     finaleTexts: M(z["finaleTexts"], 0xa, 0x10),
-    finaleScene:
-      Id["get"]("scene") || U(z["finaleScene"], 0x14) || Ni[0x0]["id"],
-    sceneSwitch: z["finaleSceneSwitch"] !== !0x1,
+    finaleScene: Ni[0].id,
+    houseUrl: typeof z["houseUrl"] === "string" ? z["houseUrl"] : "./house/index.html?from=hanoi",
+    bridgeTexts: Array.isArray(z["bridgeTexts"]) ? z["bridgeTexts"] : ["Mình về nhà nhé", "Linh"],
+    windowHint: typeof z["windowHint"] === "string" ? z["windowHint"] : "Chạm để về căn gác nhé",
+    windowSeconds: Number(z["windowSeconds"]) || 75,
     finalePhoto: z["enableFinale"] !== !0x1 ? m(z["finalePhoto"]) : "",
     finalePhotoPos: c0(z["finalePhotoPos"]),
     endMsg: k(U(z["endMessage"], 0xa0)),
@@ -5585,7 +5555,11 @@ function g1() {
               !document["hidden"] &&
               qe["play"]()["catch"](() => {});
           }, 0x384);
-      })));
+      }),
+      (Id["get"]("nomusic") === "1" || Id["get"]("bg") === "house") &&
+        ((qe["muted"] = !0x0),
+        (qe["preload"] = "none"),
+        (qe["play"] = () => Promise["resolve"]()))));
   let m = () => {
       (o["classList"]["toggle"]("off", !z),
         o["setAttribute"]("aria-pressed", String(z)),
@@ -5889,9 +5863,13 @@ async function y1() {
   Ft["treeBody"] && z ? f0(z) : (Ft["treeBody"] = null);
 }
 // Loads the original painted-tree textures for both normal and deep-link entry.
-var persistentTree = null;
+var persistentTree = null, persistentTreeReady = null;
 async function ensureWorldTree({ lit = false } = {}) {
-  if (persistentTree) return persistentTree;
+  if (persistentTreeReady) return persistentTreeReady;
+  persistentTreeReady = buildWorldTree(lit);
+  return persistentTreeReady;
+}
+async function buildWorldTree(lit) {
   await (z0 || (z0 = y1()));
   if (window.__gsbgReady) await window.__gsbgReady;
   if (!window.__gsbg) throw new Error("The 3D background is unavailable");
@@ -5926,9 +5904,11 @@ async function ensureWorldTree({ lit = false } = {}) {
       await leaves.to(g0(At.Q.particles), { size: options.size, y: options.y, ms: ee ? 1200 : 3400, swirl: 4.5, lift: 2.5, gain: 1.6, flow: 0.006 });
       markTreePhase("particles-tree-formed");
       markTreePhase("tree-body-reveal-start");
-      await tree.showBody(ee ? 700 : 1800);
+      await Promise.all([
+        tree.showBody(ee ? 700 : 1800),
+        leaves.fade(tree.painted ? 0.18 : 1, ee ? 700 : 1800),
+      ]);
       markTreePhase("tree-body-revealed");
-      await leaves.fade(tree.painted ? 0.4 : 1, 700);
     };
     host.onFrame(() => { leaves.points.rotation.y = tree.group.rotation.y; });
     return tree;
@@ -5964,21 +5944,34 @@ async function _1() {
   ws({});
   gc(900);
   de.scatter({ radius: 34, ms: 900 });
-  de.fade(0.15, 900);
+  de.fade(0, 900);
   const tree = await ensureWorldTree();
   tn(Gt("tapStar"));
   await new Promise((resolve) => {
-    let done = false;
-    let autoTimer;
-    const finish = (event) => {
-      if (done || (event && event.target.closest && event.target.closest("#tools, button"))) return;
-      done = true;
+    let done = false, down = null, autoTimer, demoTimer;
+    const clear = () => {
+      removeEventListener("pointerdown", remember);
       removeEventListener("pointerup", finish);
-      clearInterval(autoTimer);
-      resolve();
+      removeEventListener("pointercancel", cancel);
+      clearInterval(autoTimer); clearTimeout(demoTimer);
     };
+    const remember = (event) => { down = { id: event.pointerId, x: event.clientX, y: event.clientY }; };
+    const cancel = () => { down = null; };
+    const finish = (event) => {
+      if (done) return;
+      if (event) {
+        if (event.target.closest?.("#tools, button")) return;
+        const start = down; down = null;
+        if (!start || start.id !== event.pointerId || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10) return;
+        const [x, y] = tree.starScreen();
+        if (Math.hypot(event.clientX - x, event.clientY - y) > Math.max(42, Math.min(innerWidth, innerHeight) * 0.09)) return;
+      }
+      done = true; clear(); resolve();
+    };
+    addEventListener("pointerdown", remember);
     addEventListener("pointerup", finish);
-    if (ee) setTimeout(finish, 600);
+    addEventListener("pointercancel", cancel);
+    if (ee) demoTimer = setTimeout(() => finish(), 600);
     autoTimer = setInterval(() => { if (an.on) finish(); }, 500);
   });
   tn("");
@@ -6028,7 +6021,7 @@ var xr = {
   lidBottom: 0.22,
   rim: 0.21,
 };
-async function S1(z) {
+async function S1(z, release) {
   let U = Ft["giftLid"],
     Y = Ft["giftBase"];
   if (!U || !Y) return;
@@ -6064,7 +6057,11 @@ async function S1(z) {
     j["add"](D, w),
     N && j["add"](N),
     At["scene"]["add"](j));
-  let J = { x: -z.w * 0.18, y: z.h * 0.36 },
+  const releasePoint = new gd.Vector3(release.ndcX, release.ndcY, 0.5).unproject(At.camera);
+  const direction = releasePoint.sub(At.camera.position).normalize();
+  const distance = (0.1 - At.camera.position.z) / direction.z;
+  releasePoint.copy(At.camera.position).addScaledVector(direction, distance);
+  let J = { x: releasePoint.x, y: releasePoint.y },
     W = { x: z.w * 0.12, y: 0 },
     V = ee ? 0x47e : 0x6a4,
     O = G
@@ -6074,24 +6071,32 @@ async function S1(z) {
           Math["min"](z["w"] * 0.15, J["x"] + ((W["x"] * V) / 0x3e8) * 0.3),
         ),
     F = -z["h"] * 0.24,
-    Q = 0.32,
+    Q = 0.12,
     P = Math["random"]() < 0.5 ? -0x1 : 0x1;
+  j.name = "festgift-delivery-gift";
+  window.__festgiftDelivery = { phase: "falling", release, samples: [] };
   (j["position"]["set"](J["x"], J["y"] - X * Q * 0.5, 0.1),
     j["scale"]["setScalar"](Q),
+    (j.rotation.z = P * 0.25),
+    window.__festgiftDelivery.samples.push({ progress: 0, scale: j.scale.x, x: j.position.x, y: j.position.y }),
     await At["tween"](
       V,
       (o3) => {
         let o4 = 0x1 - Math["pow"](0x1 - o3, 2.2);
         ((j["position"]["x"] = J["x"] + (O - J["x"]) * o4),
-          (j["position"]["y"] = J["y"] + (F - J["y"]) * o3 * o3),
-          j["scale"]["setScalar"](Q + (0x1 - Q) * Math["pow"](o3, 0.8)),
+          (j["position"]["y"] = J["y"] - X * Q * 0.5 + (F - J["y"] + X * Q * 0.5) * o3 * o3),
+          j["scale"]["setScalar"](Q + (0x1 - Q) * Math["pow"](o3, 1.35)),
           (j["rotation"]["z"] =
             P *
             (Math["sin"](o3 * Math["PI"] * 2.6) * 0.32 * (0x1 - o3) +
               (0x1 - o3) * 0.25)));
+        const sample = { progress: o3, scale: j.scale.x, x: j.position.x, y: j.position.y };
+        const samples = window.__festgiftDelivery.samples;
+        if (!samples.length || o3 - samples[samples.length - 1].progress >= 0.04 || o3 === 1) samples.push(sample);
       },
       (o3) => o3,
     ),
+    (window.__festgiftDelivery.phase = "landed"),
     (j["rotation"]["z"] = 0x0),
     re["pop"] && re["pop"](),
     En["storm"] && En["storm"](0x1f4),
@@ -6118,6 +6123,7 @@ async function S1(z) {
       },
       (o3) => o3,
     ),
+    (window.__festgiftDelivery.phase = "opening"),
     re["pop"] && re["pop"](),
     re["bells"] && re["bells"](0x8),
     Ie(""),
@@ -6153,6 +6159,7 @@ async function S1(z) {
     await Promise["all"]([o2, C]),
     await I,
     At["scene"]["remove"](j),
+    (window.__festgiftDelivery.phase = "complete"),
     [D, w, N]["filter"](Boolean)["forEach"]((o3) => {
       (o3["geometry"]["dispose"](),
         o3["material"]["map"] &&
@@ -6347,8 +6354,14 @@ async function T1() {
         Ft["globe"] &&
         An["indexOf"]("globe") > An["indexOf"]("wishes") &&
         (Mr = Mr || Ud());
-      // The gift arrives on its own; the only flying Santa lives in the 3D sky.
-      await S1(i);
+      // The existing sky.glb is the only Santa. One timeline owns the flight.
+      const delivery = window.__gsbg.beginGiftDelivery({ ms: ee ? 12000 : 14000 });
+      try {
+        const release = await delivery.release;
+        await Promise.all([S1(i, release), delivery.finished]);
+      } finally {
+        delivery.cancel();
+      }
       Ie("");
       if (!Ss) await se(ee ? 300 : 700);
     }
@@ -7054,6 +7067,127 @@ function N1(z) {
     }
   );
 }
+function overviewBg(options) {
+  try {
+    return window["__gsbg"] && window["__gsbg"]["overview"] ? window["__gsbg"]["overview"](options) : Promise["resolve"]();
+  } catch (e) {
+    return Promise["resolve"]();
+  }
+}
+const WINDOW_RAIN_DEFAULT = {
+  lines: ["Giáng sinh an lành", "Giáng sinh vui vẻ", "yêu em", "Merry christmas"],
+  photos: [],
+};
+function normalizeWindowData(raw) {
+  if (!raw) return null;
+  const lines = Array.isArray(raw.lines) ? raw.lines.filter((l) => typeof l === "string" && l.trim()).map((l) => l.trim()) : [];
+  const photos = Array.isArray(raw.photos) ? raw.photos.filter((p) => typeof p === "string" && p) : [];
+  if (!lines.length && !photos.length) return null;
+  return { lines: lines.slice(0, 10), photos: photos.slice(0, 10) };
+}
+// Trang canh cua so (index.html?bg=house) nhan du lieu mua chu/anh qua MessagePort
+// giong ban clean: gui {type:"noel-window",state:"draft"} + port2 len trang cha.
+function requestWindowDraft(timeout = 1600) {
+  return new Promise((resolve) => {
+    if (window === window.parent || typeof MessageChannel === "undefined") return resolve(null);
+    let settled = false;
+    const done = (value) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      const urls = [];
+      const norm = normalizeWindowData({
+        lines: value && value.lines,
+        photos: (value && value.blobs ? value.blobs : []).map((b) => {
+          if (typeof b === "string") return b;
+          if (b && typeof b === "object" && b.type && b.size) {
+            const url = URL.createObjectURL(b);
+            urls.push(url);
+            return url;
+          }
+          return null;
+        }),
+      });
+      resolve(norm);
+    };
+    const timer = setTimeout(() => done(null), timeout);
+    try {
+      const channel = new MessageChannel();
+      channel.port1.onmessage = (event) => done(event.data);
+      window.parent.postMessage({ type: "noel-window", state: "draft" }, location.origin || "*", [channel.port2]);
+    } catch (e) {
+      done(null);
+    }
+  });
+}
+async function loadWindowRainData() {
+  const draft = await requestWindowDraft();
+  if (draft) return draft;
+  try {
+    const res = await fetch("./house/data/noel-room.json", { cache: "force-cache" });
+    if (res.ok) {
+      const json = await res.json();
+      const w = json && (json.data || json.window || json);
+      const base = new URL("./house/", location.href);
+      const data = normalizeWindowData({
+        lines: w && w.windowWishes,
+        photos: (w && w.windowPhotos ? w.windowPhotos : []).map((p) => new URL(String(p).replace(/^\.\//, ""), base).href),
+      });
+      if (data) return data;
+    }
+  } catch (e) {}
+  return { lines: WINDOW_RAIN_DEFAULT.lines.slice(), photos: [] };
+}
+// Che do cua so gac mai (act=3&bg=house): CHI co nen 3D + cay thong + mua chu/anh.
+// Khong finale, khong phao hoa, khong loi chuc, khong trang phu.
+async function F2() {
+  (Oi(0x12c),
+    Ie(""),
+    tn(""),
+    ws({}),
+    On["set"](0.35),
+    En["set"](0.75),
+    Te["set"](0x0, 0x3e8),
+    document.getElementById("snow") &&
+      (document.getElementById("snow").style.visibility = "visible"),
+    At["mood"]("cozy", 0x258),
+    At["bloom"](0.45 * i1, 0.35, 0x4b0),
+    de["scatter"]({ radius: 0x34, ms: 0x8ca }),
+    de["fade"](0x0, 0x5dc),
+    fc["fade"](0.12, 0x5dc));
+  const finaleEl = document.getElementById("finale");
+  if (finaleEl) {
+    finaleEl.hidden = !0x0;
+    finaleEl.style.display = "none";
+  }
+  document.documentElement.classList.add("win-window");
+  document.body.dataset.scene = "window";
+  _r && _r["arm"] && _r["arm"]();
+  // Thu nho nhe nen 3D de nhin tong quan ca lang tuyet + cay thong.
+  overviewBg({ factor: 1.14, ms: 3200, orbit: !0x0 });
+  // Cua so chi can nen gs (#snow): tat lop renderer At (chi con sao/tuyet mo) de giam tai GPU/CPU.
+  try { At["setPaused"](!0x0); } catch (e) {}
+  const wcEl = document.getElementById("webglCanvas");
+  if (wcEl) wcEl.style.display = "none";
+  // Bao "ready" som (nen 3D da ve frame dau) de cua so mo muot.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    window["noelWinReady"] && window["noelWinReady"]("ready");
+  }));
+  // Mua chu/anh theo phong cach ban clean (Mali + anh khung trang, lac nhe, doi mau).
+  (async () => {
+    try {
+      const data = await loadWindowRainData();
+      if (!data || !window.__gsbg || !window.__gsbg.loadRain) return;
+      await window.__gsbg.loadRain({ texts: data.lines, photos: data.photos, backdrop: 0.12, density: 0.5, textAlpha: 0.92, focusRadius: 8 });
+    } catch (e) {}
+  })();
+  if (_t["tree"]) {
+    z0 = y1();
+    try {
+      await ensureWorldTree({ lit: !0x0 });
+    } catch (e) {}
+  }
+}
 async function F1() {
   (await Bi(),
     Oi(0x12c),
@@ -7090,29 +7224,7 @@ async function F1() {
       }),
       (P["onload"] = () => o2()),
       (P["src"] = _t["finalePhoto"])));
-  let I = G["querySelector"](".fn-end"),
-    C = () => {
-      let oP = null;
-      for (let oI of I ? I["children"] : []) {
-        let oC = oI["getBoundingClientRect"]();
-        oC["width"] &&
-          (oP = oP
-            ? {
-                left: Math["min"](oP["left"], oC["left"]),
-                top: Math["min"](oP["top"], oC["top"]),
-                right: Math["max"](oP["right"], oC["right"]),
-                bottom: Math["max"](oP["bottom"], oC["bottom"]),
-              }
-            : {
-                left: oC["left"],
-                top: oC["top"],
-                right: oC["right"],
-                bottom: oC["bottom"],
-              });
-      }
-      return oP && { ...oP, top: oP["top"] - 0x14 };
-    },
-    o2 = () => {
+  let o2 = () => {
       if (!F || F["hidden"]) return;
       let oP = innerWidth,
         oI = oz(),
@@ -7126,17 +7238,7 @@ async function F1() {
           l0(o6["id"], oC),
           _t["finalePhotoPos"],
         )["person"],
-        { fx: i2, fy: i3, ph: i4 } = oT,
-        i5 = C(),
-        i6 =
-          P && P["naturalWidth"] ? P["naturalWidth"] / P["naturalHeight"] : 0.6;
-      if (i5 && oC) {
-        let iz = Math["max"](0x8, oP * 0.012),
-          iU = (i4 * i6) / 0x2;
-        i2 + iU > i5["left"] - iz &&
-          i3 > i5["top"] &&
-          (i2 = Math["max"](iU + iz, i5["left"] - iz - iU));
-      }
+        { fx: i2, fy: i3, ph: i4 } = oT;
       let i7 = oU(),
         i8 = oI - i7["box"],
         i9 = i7["narrow"] ? (oP - i7["iw"]) / 0x2 : 0x0;
@@ -7152,20 +7254,7 @@ async function F1() {
     o6 = hc(_t["finaleScene"]),
     o7 = () => ie(Z() ? o6["wide"] : o6["tall"]),
     o8 = () => o3[o7()] || (Z() ? 0x2 : 1.06),
-    o9 = () =>
-      !!_t["finalePhoto"] &&
-      F &&
-      !F["hidden"] &&
-      !Z() &&
-      !!I &&
-      I["classList"]["contains"]("on") &&
-      !G["classList"]["contains"]("clean"),
-    oz = () => {
-      let oP = innerHeight;
-      if (!o9()) return oP;
-      let oI = C();
-      return oI ? Math["max"](oP * 0.6, oI["top"] - 0x2) : oP;
-    },
+    oz = () => innerHeight,
     oU = () => {
       let oP = innerWidth,
         oI = innerHeight,
@@ -7318,103 +7407,24 @@ async function F1() {
   let oD = oj["VIEW"],
     oN = oX(),
     oq = (oP) => oD["h"] * oP,
-    ob = Z() ? Math["min"](oD["w"] * 0.7, oD["h"] * 0.24) : oD["h"] * 0.14,
-    oL = I1(ob),
     oK = Z() ? oD["w"] * 0.76 : -oD["w"] * 0.68,
     oZ = Z() ? oq(0.4) : oq(0.415);
-  (oL["position"]["set"](oK, oZ, -0x2),
-    At["scene"]["add"](oL),
-    At["tween"](0x960, (oP) => {
-      oL["material"]["opacity"] = oP;
-    }));
+  // Chi giu MOT mat trang cua nen 3D (khong them trang phu trong scene At).
+  // Thu nho nhe nen 3D de nhin tong quan, khong bi anh nha tho phu kin.
+  overviewBg({ factor: 1.24, ms: 2800 });
   let oR = _t["finaleTexts"]["length"]
       ? _t["finaleTexts"]
       : ["Merry\x20Christmas", _t["name"] || String(_t["year"])],
     oe = [0x5, 0x3, 0x1, 0x0],
-    ow = G["querySelector"](".fn-end");
-  ((ow["querySelector"](".en-year")["textContent"] = Ba()),
-    (ow["querySelector"](".en-msg")["textContent"] =
-      _t["endMsg"] || (_t["name"] ? Gt("endName", _t["name"]) : Gt("endMsg"))),
-    (ow["querySelector"](".en-from")["textContent"] = _t["sender"]
-      ? "—\x20" + _t["sender"]
-      : ""),
-    (ow["querySelector"](".en-from")["hidden"] = !_t["sender"]),
-    requestAnimationFrame(() => oY()),
-    document["fonts"] && document["fonts"]["ready"]["then"](() => oY()),
-    (G["querySelector"](".en-replay")["onclick"] = (oP) => {
-      (oP["stopPropagation"](), location["reload"]());
-    }));
-  let oJ = G["querySelector"](".en-scene"),
-    oW = G["querySelector"](".fn-scenes");
-  if (_t["sceneSwitch"] && Ni["length"] > 0x1) {
-    oJ["hidden"] = !0x1;
-    let oP = oW["querySelector"](".fs-list");
-    oP["innerHTML"] = Ni["map"](
-      (oT) =>
-        "<button\x20type=\x22button\x22\x20class=\x22fs-item\x22\x20data-id=\x22" +
-        oT["id"] +
-        "\x22><img\x20src=\x22" +
-        ie(oT["thumb"]) +
-        "\x22\x20alt=\x22\x22\x20loading=\x22lazy\x22\x20onerror=\x22if(!this.dataset.r){this.dataset.r=1;this.src=this.src.split(\x27?\x27)[0]+\x27?r=\x27+Date.now()}else\x20this.closest(\x27.fs-item\x27).remove()\x22><span>" +
-        Ld(Gt("sc_" + oT["id"])) +
-        "</span></button>",
-    )["join"]("");
-    let oI = () =>
-        oP["querySelectorAll"](".fs-item")["forEach"]((oT) =>
-          oT["classList"]["toggle"]("on", oT["dataset"]["id"] === o6["id"]),
-        ),
-      oC = () => {
-        (oW["classList"]["remove"]("on"),
-          setTimeout(() => {
-            oW["hidden"] = !0x0;
-          }, 0x12c));
-      };
-    ((oJ["onclick"] = (oT) => {
-      (oT["stopPropagation"](),
-        oI(),
-        (oW["hidden"] = !0x1),
-        oW["offsetWidth"],
-        oW["classList"]["add"]("on"));
-    }),
-      (oW["querySelector"](".fs-close")["onclick"] = (oT) => {
-        (oT["stopPropagation"](), oC());
-      }),
-      (oW["onclick"] = (oT) => {
-        oT["target"] === oW && oC();
-      }),
-      (oP["onclick"] = async (oT) => {
-        let i2 = oT["target"]["closest"](".fs-item");
-        i2 &&
-          (oT["stopPropagation"](),
-          (o6 = hc(i2["dataset"]["id"])),
-          oI(),
-          oC(),
-          re["chime"](1.2),
-          await oG(!0x0),
-          oj["barrage"]());
-      }));
-  }
-  let on = G["querySelector"](".en-hide"),
-    ot = !0x1,
-    oV = 0x0;
-  on["onclick"] = (oT) => {
-    (oT["stopPropagation"](),
-      (ot = !ot),
-      G["classList"]["toggle"]("clean", ot),
-      (on["querySelector"](".tx")["textContent"] = Gt(
-        ot ? "showText" : "hideText",
-      )),
-      (on["title"] = Gt(ot ? "showTextTitle" : "hideTextTitle")),
-      on["setAttribute"]("aria-pressed", String(ot)),
-      oY(),
-      ot &&
-        oj["text"](oR[oV % oR["length"]], oe[oV++ % oe["length"]], oR, oB()));
-  };
+    ot = true,
+    oV = 0;
+  // No end-card, replay, scene picker or text-toggle DOM is created.
+  requestAnimationFrame(() => oY());
   let oO = 0x0;
   (addEventListener("pointerup", (oT) => {
     if (
       oT["target"]["closest"] &&
-      oT["target"]["closest"]("button,\x20.fn-end,\x20.fn-scenes,\x20#tools")
+      oT["target"]["closest"]("button,\x20#tools")
     )
       return;
     let i2 = performance["now"]();
@@ -7468,23 +7478,24 @@ async function F1() {
       await se(0x708),
       oj["fire"](0x0, oq(oN["lo"] + 0.08), 0x4, 0x1),
       await se(0x514));
-  (Jn(ow), requestAnimationFrame(() => oY()), await oj["barrage"]());
-  let oA = 0x0;
-  for (;;)
-    (await se(0x208 + Math["random"]() * 0x2d0),
-      oA++,
-      oA % 0x10 === 0x0 && ot
-        ? oj["text"](oR[oV % oR["length"]], oe[oV++ % oe["length"]], oR, oB())
-        : oA % 0x17 === 0x0 && Zn && !Zn["root"]["visible"]
-          ? oF()
-          : oA % 0xb === 0x0
-            ? await oj["barrage"]()
-            : (oj["random"](),
-              Math["random"]() < 0.35 &&
-                setTimeout(
-                  () => oj["random"](),
-                  0x78 + Math["random"]() * 0xdc,
-                )));
+  (requestAnimationFrame(() => oY()), await oj["barrage"]());
+  if (Id["get"]("act") === "3") {
+    const persistent = Id["get"]("bg") === "house";
+    const started = performance["now"](), limit = (Number(Id["get"]("winctl")) || _t["windowSeconds"]) * 0x3e8;
+    window["noelWinReady"] && window["noelWinReady"]("ready");
+    let count = 0;
+    while (persistent || performance["now"]() - started < limit) {
+      await se(0x208 + Math["random"]() * 0x2d0);
+      if (++count % 0xb === 0) await oj["barrage"](); else oj["random"]();
+    }
+    if (!persistent) window["noelWinReady"] && window["noelWinReady"]("done");
+    return;
+  }
+  // Unified v2: Màn 8 dừng tại Đêm Thánh và chờ người dùng bấm “Về nhà”.
+  // Không bridge text, không auto-home, không location.href/reload sang house.
+  G["classList"]["add"]("finale-complete");
+  window.dispatchEvent(new CustomEvent("noel:finale-complete"));
+  return;
 }
 async function O1() {
   for (let o = 0x0; o < 0x28 && !window["APP_CONFIG_PROMISE"]; o++)
@@ -7515,6 +7526,7 @@ async function O1() {
       OrbitControls: ic,
     })),
     At["mood"]("cozy", 0x0),
+    (window["__noelPauseAt"] = (l) => At["setPaused"](l)),
     (re = h0()),
     (_r = o0()),
     g1());
@@ -7616,6 +7628,9 @@ async function O1() {
       effectClearAlpha: At.renderer.getClearAlpha(),
       tree: window.__gsbg && window.__gsbg.treeState(),
       treeTimeline: window.__festgiftTreeTimeline || [],
+      delivery: window.__festgiftDelivery || null,
+      sky: window.__gsbg?.skyState(),
+      finaleScenes: Ni.map(item => item.id),
       cards: (() => {
         const group = At.scene.getObjectByName("festgift-falling-wishes");
         if (!group) return [];
@@ -7646,6 +7661,10 @@ async function O1() {
     letter: P1,
     finale: () => (_t["finale"] ? F1() : U1()),
   };
+  if (Id["get"]("bg") === "house") {
+    await F2();
+    return;
+  }
   for (let l = Y; l < An["length"]; l++) {
     if (l === 0x0) {
       document.body.dataset.scene = "lock";

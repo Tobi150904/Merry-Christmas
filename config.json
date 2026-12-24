@@ -56,7 +56,7 @@
       "treeText": "Merry Christmas",
       "expiresAt": null,
       "enableTree": true,
-      "endMessage": "Cảm ơn em đã là món quà đẹp nhất của anh. Chúc em một mùa Giáng Sinh bình an, ấm áp và luôn rạng rỡ như ánh đèn đêm nay. Yêu em!",
+      "endMessage": "",
       "morphTexts": [
         "Giáng Sinh an lành",
         "Ấm áp bên nhau",
@@ -68,7 +68,7 @@
       "photoTitle": "Mùa Noel của chúng mình",
       "senderName": "Khoa",
       "enableFrost": true,
-      "finaleScene": "hoian",
+      "finaleScene": "nhatholon",
       "finaleTexts": [
         "Merry Christmas",
         "Linh",
@@ -76,7 +76,7 @@
       ],
       "musicSource": "preset",
       "productType": "christmas",
-      "enableLetter": true,
+      "enableLetter": false,
       "enableSleigh": true,
       "enableSphere": true,
       "enableZodiac": true,
@@ -145,8 +145,16 @@
       "passcodeSubtitle": "Gợi ý: đêm Noel (ngày + tháng)",
       "enableMorphEffect": true,
       "enableWebsiteInfo": false,
-      "finaleSceneSwitch": true,
-      "enableSphereFlyingImages": false
+      "finaleSceneSwitch": false,
+      "enableSphereFlyingImages": false,
+      "enableFinale": true,
+      "houseUrl": "./house/index.html?from=hanoi",
+      "bridgeTexts": [
+        "Mình về nhà nhé",
+        "Linh"
+      ],
+      "windowHint": "Chạm “Về phòng” để về căn gác nhé",
+      "windowSeconds": 75
     }
   }
 }
