@@ -4,7 +4,7 @@
   // The scene behind the glass is the live 3D world canvas (#snow), mounted inside the opening.
   const i=document.getElementById("winter-window"),V=document.getElementById("room-artwork"),T=i.querySelector(".winter-view"),u=T.parentElement,L=i.querySelector(".winter-guide"),Y=i.querySelector(".winter-return"),S=matchMedia("(prefers-reduced-motion: reduce)"),g=Vn(i),e=2.8,r=.23,
     w=(n,d=0,v=1)=>Math.max(d,Math.min(v,n)),l=(n,d,v)=>n+(d-n)*v,O=n=>{const d=w(n);return d*d*(3-2*d)};
-  let E,y,I,B,A,Q=!1,p=0,f=null,C=1,raf=0,phase="idle",snow=null,home=null,readyTimer=0;
+  let E,y,I,B,A,Q=!1,p=0,f=null,C=1,raf=0,phase="idle",snow=null,home=null,readyTimer=0,session=0;
   function h(){
     E=t.clientWidth;y=t.clientHeight;I=b();
     B={x:I.x+I.w*.28,y:I.y+I.h*.3,w:I.w*.44,h:I.h*.44};
@@ -23,13 +23,16 @@
     home=null;
   }
   async function startWorld(){
+    // Each open gets a session id; a return (or a later open) invalidates pending async work so a
+    // late __gsbgReady / rain-data resolution cannot resume the 3D world or re-enable orbit in the room.
+    const my=session,stale=()=>my!==session||phase==="idle"||C<0;
     try{await window.__gsbgReady}catch{}
     const G=window.__gsbg;
-    if(phase==="idle")return;
+    if(stale())return;
     try{G?.resume?.();G?.setFieldVisible?.(!0);G?.overview?.({factor:1.14,ms:2200,orbit:!0})}catch{}
     Q=!0;
     // Never start uploading rain textures once the user is already heading back into the room.
-    try{const d=await window.__noelWindowRainData?.();if(phase==="idle"||C<0)return;await G?.loadRain?.({texts:d?.lines||[],photos:d?.photos||[],backdrop:"night",density:.6,textAlpha:.92,focusRadius:0})}catch{}
+    try{const d=await window.__noelWindowRainData?.();if(stale())return;await G?.loadRain?.({texts:d?.lines||[],photos:d?.photos||[],backdrop:"night",density:.6,textAlpha:.92,focusRadius:0})}catch{}
   }
   function R(){g.paint(V,b())}
   function U(){
@@ -76,7 +79,7 @@
     if(phase!=="idle")return;
     const a=document.getElementById("avatar")?.getBoundingClientRect(),d=t.getBoundingClientRect();
     A=a&&a.width&&d.width?{x:(a.left+a.width/2-d.left)/d.width,y:(a.top+.8*a.height-d.top)/d.height,size:a.width/d.width}:{x:.5,y:.85,size:.3};
-    p=0;C=1;f=null;Q=!1;phase="anim";
+    session++;p=0;C=1;f=null;Q=!1;phase="anim";
     // Rasterize the room once at 1x and let the compositor scale it, instead of re-rasterizing
     // the whole artwork at a new zoom level every frame (in both directions).
     V.style.willChange="transform";
@@ -92,6 +95,7 @@
   function s(){
     raf&&cancelAnimationFrame(raf);raf=0;
     clearTimeout(readyTimer);
+    session++;
     phase="idle";
     V.style.transform="";
     V.style.willChange="";
@@ -109,12 +113,18 @@
     if(phase==="world"){
       // Put the 3D canvas back behind the aperture and paint the fully zoomed frame first,
       // then reveal the room, so the first visible frame is already consistent.
+      // Leave the world scene FIRST: while html.noel-window-world is set, CSS forces #snow fullscreen,
+      // hides .room/.winter-opening and pins the dialog to the viewport. Measuring (h) and painting the
+      // first zoom-out frame (U) under that layout, then flipping the class, made the renderer resize
+      // mid-animation and left the room with a broken/blank frame.
       try{i.close()}catch{}
-      phase="anim";C=-1;f=null;p=e;
+      session++;
+      phase="anim";C=-1;f=null;p=e;Q=!0;
+      clearTimeout(readyTimer);
+      window.__noelApp?.leaveWindow?.();
       mount();
       i.showModal();
-      h();U();
-      window.__noelApp?.leaveWindow?.();
+      E=-1;h();U();
       if(S.matches){s();return}
       loop();
       return;

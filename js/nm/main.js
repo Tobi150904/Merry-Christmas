@@ -6508,16 +6508,26 @@ async function C1() {
           Jn(U),
           tn(""),
           R1(U));
+        // Each pick owns its timers. Stale timers from a previous card used to close the current card
+        // and resolve the *old* promise, leaving this one pending forever (picker stuck in its busy state).
+        clearTimeout(U._armTimer);
+        clearTimeout(U._autoTimer);
+        const token = (U._pickToken = (U._pickToken || 0) + 1);
+        let closed = !1;
         let M = () => {
-          U["classList"]["contains"]("on") &&
-            ((U["onclick"] = null), mc(U, 0x1c2)["then"](G));
+          if (closed || U._pickToken !== token) return;
+          closed = !0;
+          clearTimeout(U._armTimer);
+          clearTimeout(U._autoTimer);
+          U["onclick"] = null;
+          mc(U, 0x1c2)["then"](G, G);
         };
-        (setTimeout(() => {
-          U["onclick"] = M;
-        }, 0x1c2),
-          ee
-            ? setTimeout(M, 0x5dc)
-            : an["on"] && setTimeout(M, 0xe10 + k["text"]["length"] * 0x2d));
+        U._armTimer = setTimeout(() => {
+          U._pickToken === token && !closed && (U["onclick"] = M);
+        }, 0x1c2);
+        ee
+          ? (U._autoTimer = setTimeout(M, 0x5dc))
+          : an["on"] && (U._autoTimer = setTimeout(M, 0xe10 + k["text"]["length"] * 0x2d));
       })),
     z["start"](),
     Ie(
