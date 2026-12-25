@@ -1534,14 +1534,9 @@ function Cg(
         !(F7["pointerType"] !== "mouse" || !kZ) &&
           (j["style"]["cursor"] = (kJ === "ground" || document.documentElement.dataset.noelScene === "window") && kK(F7) ? "pointer" : ""));
     }));
-  let kqW = 0, kqH = 0, kqDpr = 0;
   function kq() {
     let F7 = j["clientWidth"] || innerWidth,
       F8 = j["clientHeight"] || innerHeight;
-    // setSize() always resets the canvas (clears + re-allocates the drawing buffer and every
-    // post-processing target), so redundant resize events must be ignored.
-    if (F7 === kqW && F8 === kqH && G6["getPixelRatio"]() === kqDpr) return;
-    kqW = F7; kqH = F8; kqDpr = G6["getPixelRatio"]();
     if (
       (G6["setSize"](F7, F8, !0x1),
       k8 == null || k8["resize"](F7 / F8),
