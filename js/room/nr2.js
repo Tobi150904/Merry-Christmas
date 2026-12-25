@@ -28,7 +28,8 @@
     if(phase==="idle")return;
     try{G?.resume?.();G?.setFieldVisible?.(!0);G?.overview?.({factor:1.14,ms:2200,orbit:!0})}catch{}
     Q=!0;
-    try{const d=await window.__noelWindowRainData?.();if(phase==="idle")return;await G?.loadRain?.({texts:d?.lines||[],photos:d?.photos||[],backdrop:"night",density:.6,textAlpha:.92,focusRadius:0})}catch{}
+    // Never start uploading rain textures once the user is already heading back into the room.
+    try{const d=await window.__noelWindowRainData?.();if(phase==="idle"||C<0)return;await G?.loadRain?.({texts:d?.lines||[],photos:d?.photos||[],backdrop:"night",density:.6,textAlpha:.92,focusRadius:0})}catch{}
   }
   function R(){g.paint(V,b())}
   function U(){
@@ -76,6 +77,9 @@
     const a=document.getElementById("avatar")?.getBoundingClientRect(),d=t.getBoundingClientRect();
     A=a&&a.width&&d.width?{x:(a.left+a.width/2-d.left)/d.width,y:(a.top+.8*a.height-d.top)/d.height,size:a.width/d.width}:{x:.5,y:.85,size:.3};
     p=0;C=1;f=null;Q=!1;phase="anim";
+    // Rasterize the room once at 1x and let the compositor scale it, instead of re-rasterizing
+    // the whole artwork at a new zoom level every frame (in both directions).
+    V.style.willChange="transform";
     mount();
     i.showModal();
     t.classList.add("window-away");
@@ -90,6 +94,7 @@
     clearTimeout(readyTimer);
     phase="idle";
     V.style.transform="";
+    V.style.willChange="";
     T.style.transform="";
     u.style.opacity=u.style.clipPath=u.style.pointerEvents="";
     L.style.cssText="";
@@ -102,12 +107,14 @@
   }
   function q(){
     if(phase==="world"){
-      window.__noelApp?.leaveWindow?.();
+      // Put the 3D canvas back behind the aperture and paint the fully zoomed frame first,
+      // then reveal the room, so the first visible frame is already consistent.
       try{i.close()}catch{}
       phase="anim";C=-1;f=null;p=e;
       mount();
       i.showModal();
       h();U();
+      window.__noelApp?.leaveWindow?.();
       if(S.matches){s();return}
       loop();
       return;

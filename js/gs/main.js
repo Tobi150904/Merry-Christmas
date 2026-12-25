@@ -1534,9 +1534,16 @@ function Cg(
         !(F7["pointerType"] !== "mouse" || !kZ) &&
           (j["style"]["cursor"] = (kJ === "ground" || document.documentElement.dataset.noelScene === "window") && kK(F7) ? "pointer" : ""));
     }));
+  let kqSize = "";
   function kq() {
     let F7 = j["clientWidth"] || innerWidth,
       F8 = j["clientHeight"] || innerHeight;
+    // setSize() resets the drawing buffer (blank frame) and GB.resize() reallocates every
+    // post-processing target. Synthetic or re-parenting resizes with an unchanged size must not do that,
+    // otherwise the window zoom-out flashes empty and stutters.
+    const sizeKey = F7 + "x" + F8 + "@" + devicePixelRatio;
+    if (sizeKey === kqSize) return;
+    kqSize = sizeKey;
     if (
       (G6["setSize"](F7, F8, !0x1),
       k8 == null || k8["resize"](F7 / F8),

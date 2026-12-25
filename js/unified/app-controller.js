@@ -54,21 +54,30 @@
       // Coming back from the window keeps the chibi inside the room (no door screen again).
       roomEntry.hidden = fromWindow ? state.roomEntered : false;
       room.hidden = false;
+      room.style.visibility = '';
       room.inert = false;
       // Arrive in front of the door and wait: the chibi only goes inside when the user opens the door.
       clearTimeout(enterTimer);
       clearTimeout(enterFallbackTimer);
       // The room measures its layout while the layer is still hidden (0x0); re-measure once it is visible.
-      requestAnimationFrame(() => {
-        window.dispatchEvent(new Event('resize'));
-        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
-      });
+      // Returning from the window keeps the layout (the room was only visibility-hidden), and synthetic
+      // resize events here would land mid zoom-out: the 3D renderer would clear and reallocate its buffers
+      // while the window is still showing it. closeWindow() re-measures after the animation if needed.
+      if (!fromWindow) {
+        requestAnimationFrame(() => {
+          window.dispatchEvent(new Event('resize'));
+          requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        });
+      }
     }
     if (scene === scenes.window) {
       roomEntry.hidden = true;
-      room.hidden = true;
+      // visibility (not display:none) keeps the room's layout, decoded images and compositor layers alive,
+      // so the zoom-out back into the room does not re-layout and re-raster everything in its first frame.
+      room.style.visibility = 'hidden';
       room.inert = true;
       state.windowReady = true;
+      state.windowViewport ??= `${innerWidth}x${innerHeight}`;
     }
     window.dispatchEvent(new CustomEvent('noel:scene-changed', { detail: { scene } }));
   }
@@ -183,6 +192,12 @@
     } catch (_) {}
     try { if (windowDialog?.open) windowDialog.close(); } catch (_) {}
     if (state.scene !== scenes.room) setScene(scenes.room, { fromWindow: true });
+    // Only re-measure once the zoom-out is over, and only if the viewport really changed meanwhile.
+    const viewportAtOpen = state.windowViewport;
+    state.windowViewport = null;
+    if (viewportAtOpen && viewportAtOpen !== `${innerWidth}x${innerHeight}`) {
+      requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    }
   }
 
   window.__noelApp = { state, scenes, go: setScene, goHome, openWindow, leaveWindow, closeWindow };
