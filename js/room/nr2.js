@@ -66,6 +66,7 @@
     phase="world";
     unmount();
     try{i.close()}catch{}
+    try{window.__gsbg?.setDimmed?.(!1)}catch{}
     window.__noelApp?.openWindow?.();
     try{i.show()}catch{}
     L.style.cssText="";
@@ -88,7 +89,12 @@
   function s(){
     raf&&cancelAnimationFrame(raf);raf=0;
     clearTimeout(readyTimer);
-    phase="idle";
+    // "closing" keeps the room loop parked (Ft.active) until the compositor has presented the
+    // reset transforms, so the room never re-lays out while its layers are still being swapped.
+    phase="closing";
+    const stage=document.getElementById("room-stage");
+    // Drop the layer raster that was built at the zoomed scale so it is rebuilt cleanly at 1x.
+    stage&&(stage.style.willChange="auto");
     V.style.transform="";
     T.style.transform="";
     u.style.opacity=u.style.clipPath=u.style.pointerEvents="";
@@ -96,15 +102,24 @@
     t.classList.remove("window-away");
     unmount();
     try{i.close()}catch{}
-    window.__noelApp?.closeWindow?.();
-    R();
-    M();
+    try{window.__gsbg?.setDimmed?.(!1)}catch{}
+    requestAnimationFrame(()=>{
+      stage&&(stage.style.willChange="");
+      requestAnimationFrame(()=>{
+        if(phase!=="closing")return;
+        phase="idle";
+        window.__noelApp?.closeWindow?.();
+        R();
+        M();
+      });
+    });
   }
   function q(){
     if(phase==="world"){
       window.__noelApp?.leaveWindow?.();
       try{i.close()}catch{}
       phase="anim";C=-1;f=null;p=e;
+      try{window.__gsbg?.setDimmed?.(!0)}catch{}
       mount();
       i.showModal();
       h();U();

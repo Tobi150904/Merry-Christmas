@@ -59,10 +59,14 @@
       clearTimeout(enterTimer);
       clearTimeout(enterFallbackTimer);
       // The room measures its layout while the layer is still hidden (0x0); re-measure once it is visible.
-      requestAnimationFrame(() => {
-        window.dispatchEvent(new Event('resize'));
-        requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
-      });
+      // Coming back from the window the layer was already laid out: a resize storm there only
+      // clears/re-allocates the WebGL buffers and forces the room to re-measure mid-animation.
+      if (!fromWindow) {
+        requestAnimationFrame(() => {
+          window.dispatchEvent(new Event('resize'));
+          requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        });
+      }
     }
     if (scene === scenes.window) {
       roomEntry.hidden = true;
@@ -160,6 +164,7 @@
   function openWindow() {
     state.windowOpen = true;
     setScene(scenes.window);
+    try { window.__noelPauseAt?.(false); } catch (_) {}
     try {
       window.__gsbg?.resume?.();
       window.__gsbg?.setFieldVisible?.(true);
@@ -180,6 +185,8 @@
       window.__gsbg?.setOrbit?.({ enabled: false });
       window.__gsbg?.hideRain?.();
       window.__gsbg?.pause?.();
+      // The room now fully covers the gift renderer: stop it so only the room paints.
+      window.__noelPauseAt?.(true);
     } catch (_) {}
     try { if (windowDialog?.open) windowDialog.close(); } catch (_) {}
     if (state.scene !== scenes.room) setScene(scenes.room, { fromWindow: true });
